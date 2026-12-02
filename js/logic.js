@@ -1,3 +1,13 @@
+
+import Reveal from 'reveal.js';
+import RevealNotes from 'reveal.js/plugin/notes/notes.esm.js';
+
+import '../node_modules/reveal.js/dist/reset.css';
+import '../node_modules/reveal.js/dist/reveal.css';
+import '../node_modules/reveal.js/dist/theme/black.css';
+
+import '../css/style.css';
+
 const deck = new Reveal({
   width: 1280,
   height: 720,
