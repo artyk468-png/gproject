@@ -3,343 +3,624 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#060913">
+    <meta name="description" content="Концепция информационной безопасности: CIA, угрозы, риски, Defense in Depth, Zero Trust, стандарты и реагирование на инциденты.">
     <title>Концепция информационной безопасности</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
-    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
     <div class="reveal">
         <div class="slides">
 
             <!-- 01. ТИТУЛЬНЫЙ -->
-            <section class="title-slide">
-                <div class="badge">Дисциплина: Информационная безопасность</div>
+            <section class="slide-hero">
+                <div class="hero-glow"></div>
+                <div class="eyebrow-pill">ИНФОРМАЦИОННАЯ БЕЗОПАСНОСТЬ · 2026</div>
                 <h1>
                     Концепция<br>
-                    <span class="accent-gradient">информационной безопасности</span>
+                    <span class="text-gradient">информационной безопасности</span>
                 </h1>
-                <p class="subtitle">
-                    Системный подход к защите данных, управлению рисками и обеспечению киберустойчивости
+                <p class="hero-desc">
+                    Архитектура защиты данных, управление киберрисками
+                    и обеспечение устойчивости информационных систем
                 </p>
-                <div class="pill-row">
-                    <span>CIA Triad</span>
-                    <span>Zero Trust</span>
-                    <span>Defense in Depth</span>
-                    <span>Risk Management</span>
+                <div class="chip-row">
+                    <span class="chip">CIA TRIAD</span>
+                    <span class="chip">DEFENSE IN DEPTH</span>
+                    <span class="chip">ZERO TRUST</span>
+                    <span class="chip">RISK MANAGEMENT</span>
                 </div>
+                <p class="hint">← → листай · M звук · T таймер · O обзор слайдов</p>
                 <aside class="notes">
-                    Приветствие. Тема доклада — Концепция информационной безопасности: как строится защита современных ИТ-систем на уровне принципов, процессов и технологий.
+                    Приветствие. Представление темы: «Концепция информационной безопасности» — системный подход к защите информации на уровне людей, процессов и технологий.
                 </aside>
+            </section>
+
+            <!-- 01b. ПЛАН -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">ПЛАН</span>
+                    <h2>О чём поговорим</h2>
+                    <p class="lead">Нажми на пункт, чтобы сразу перейти к нужному слайду.</p>
+                </div>
+                <div class="agenda">
+                    <a class="agenda-item" href="#/2"><span class="sum-idx">01</span><span>ФУНДАМЕНТ</span></a>
+                    <a class="agenda-item" href="#/3"><span class="sum-idx">02</span><span>БАЗОВАЯ МОДЕЛЬ</span></a>
+                    <a class="agenda-item" href="#/4"><span class="sum-idx">03</span><span>АНАЛИЗ УГРОЗ</span></a>
+                    <a class="agenda-item" href="#/5"><span class="sum-idx">04</span><span>ПРАКТИКА</span></a>
+                    <a class="agenda-item" href="#/6"><span class="sum-idx">05</span><span>ДОСТУП И АУТЕНТИФИКАЦИЯ</span></a>
+                    <a class="agenda-item" href="#/7"><span class="sum-idx">06</span><span>КРИПТОГРАФИЯ</span></a>
+                    <a class="agenda-item" href="#/8"><span class="sum-idx">07</span><span>УПРАВЛЕНИЕ РИСКАМИ</span></a>
+                    <a class="agenda-item" href="#/9"><span class="sum-idx">08</span><span>ПРАКТИКУМ</span></a>
+                    <a class="agenda-item" href="#/10"><span class="sum-idx">09</span><span>АРХИТЕКТУРА ЗАЩИТЫ</span></a>
+                    <a class="agenda-item" href="#/11"><span class="sum-idx">10</span><span>СОВРЕМЕННАЯ ПАРАДИГМА</span></a>
+                    <a class="agenda-item" href="#/12"><span class="sum-idx">11</span><span>ИНЖЕНЕРНЫЕ ПРИНЦИПЫ</span></a>
+                    <a class="agenda-item" href="#/13"><span class="sum-idx">12</span><span>СТАНДАРТЫ И ПРАВО</span></a>
+                    <a class="agenda-item" href="#/14"><span class="sum-idx">13</span><span>ОПЕРАЦИОННАЯ ИБ (SOC)</span></a>
+                    <a class="agenda-item" href="#/15"><span class="sum-idx">14</span><span>КИБЕРГИГИЕНА</span></a>
+                    <a class="agenda-item" href="#/16"><span class="sum-idx">15</span><span>ВЫВОДЫ</span></a>
+                    <a class="agenda-item" href="#/17"><span class="sum-idx">16</span><span>КВИЗ</span></a>
+                    <a class="agenda-item" href="#/18"><span class="sum-idx">17</span><span>ИСТОЧНИКИ</span></a>
+                </div>
+                <aside class="notes">Краткий план. Пункты кликабельны — можно вернуться к любому разделу при ответе на вопросы.</aside>
             </section>
 
             <!-- 02. СУЩНОСТЬ ИБ -->
             <section>
-                <div class="section-tag">01 · ОПРЕДЕЛЕНИЕ</div>
-                <h2>Что такое информационная безопасность?</h2>
-                <p class="lead">
-                    Состояние защищённости информации и поддерживающей инфраструктуры от случайных или преднамеренных воздействий.
-                </p>
-                <div class="tri-pillar">
-                    <div class="card fragment fade-up">
-                        <div class="card-num">01</div>
-                        <h3>Люди</h3>
-                        <p>Культура безопасности, обучение персонала и разграничение ролей.</p>
-                    </div>
-                    <div class="card fragment fade-up">
-                        <div class="card-num">02</div>
-                        <h3>Процессы</h3>
-                        <p>Политики ИБ, аудит, управление инцидентами и контроль изменений.</p>
-                    </div>
-                    <div class="card fragment fade-up">
-                        <div class="card-num">03</div>
-                        <h3>Технологии</h3>
-                        <p>Криптография, межсетевые экраны, SIEM, EDR и резервирование.</p>
-                    </div>
+                <div class="slide-header">
+                    <span class="section-num">01 / ФУНДАМЕНТ</span>
+                    <h2>Что такое информационная безопасность?</h2>
+                    <p class="lead">Состояние защищённости информации и инфраструктуры от случайных или преднамеренных воздействий.</p>
+                </div>
+                <div class="grid-3">
+                    <article class="glass-card fragment fade-up">
+                        <div class="card-top">
+                            <span class="card-badge">01</span>
+                            <span class="card-code">PEOPLE</span>
+                        </div>
+                        <h3>Люди и культура</h3>
+                        <p>Обучение персонала, кибергигиена, противодействие социальной инженерии и чёткие роли.</p>
+                    </article>
+                    <article class="glass-card fragment fade-up">
+                        <div class="card-top">
+                            <span class="card-badge">02</span>
+                            <span class="card-code">PROCESSES</span>
+                        </div>
+                        <h3>Процессы и регламенты</h3>
+                        <p>Политики ИБ, регулярный аудит, управление доступом и сценарии реагирования на инциденты.</p>
+                    </article>
+                    <article class="glass-card fragment fade-up">
+                        <div class="card-top">
+                            <span class="card-badge">03</span>
+                            <span class="card-code">TECHNOLOGY</span>
+                        </div>
+                        <h3>Технологии защиты</h3>
+                        <p>Криптография, межсетевые экраны, системы мониторинга (SIEM/EDR) и резервирование.</p>
+                    </article>
                 </div>
                 <aside class="notes">
-                    Важный тезис: ИБ — это не покупка одного антивируса или фаервола, а баланс трёх компонентов: People, Processes, Technology (PPT).
+                    Главный принцип: ИБ нельзя купить «одной коробкой». Это баланс триады PPT (People, Processes, Technology).
                 </aside>
             </section>
 
             <!-- 03. ТРИАДА CIA -->
             <section>
-                <div class="section-tag">02 · БАЗОВАЯ МОДЕЛЬ</div>
-                <h2>Триада CIA + Расширение</h2>
-                <div class="grid-3">
-                    <div class="card border-blue fragment">
-                        <div class="letter">C</div>
-                        <h3>Confidentiality</h3>
-                        <p class="muted">Конфиденциальность</p>
-                        <p>Доступ только авторизованным субъектам. Инструменты: шифрование (AES, TLS), RBAC/ABAC.</p>
-                        <div class="threat-tag">Угроза: утечка БД, сниффинг</div>
-                    </div>
-                    <div class="card border-purple fragment">
-                        <div class="letter">I</div>
-                        <h3>Integrity</h3>
-                        <p class="muted">Целостность</p>
-                        <p>Точность и неизменность данных при хранении и передаче. Инструменты: хеши (SHA-256), ЭЦП.</p>
-                        <div class="threat-tag">Угроза: MITM-подмена, шифровальщики</div>
-                    </div>
-                    <div class="card border-cyan fragment">
-                        <div class="letter">A</div>
-                        <h3>Availability</h3>
-                        <p class="muted">Доступность</p>
-                        <p>Бесперебойный доступ легитимных пользователей. Инструменты: кластеризация, бэкапы, Anti-DDoS.</p>
-                        <div class="threat-tag">Угроза: DDoS, отказ оборудования</div>
-                    </div>
+                <div class="slide-header">
+                    <span class="section-num">02 / БАЗОВАЯ МОДЕЛЬ</span>
+                    <h2>Триада CIA + Расширение</h2>
+                    <p class="lead">Три базовых свойства информации, ради сохранения которых строятся все механизмы защиты.</p>
                 </div>
-                <div class="footnote fragment">
-                    Дополнительно в современных моделях выделяют: <strong>Аутентичность</strong> и <strong>Неотказуемость (Non-repudiation)</strong>.
+                <div class="grid-3">
+                    <article class="glass-card accent-blue fragment">
+                        <div class="cia-letter">C</div>
+                        <h3>Confidentiality</h3>
+                        <div class="ru-sub">Конфиденциальность</div>
+                        <p>Доступ только авторизованным пользователям (AES, TLS, RBAC).</p>
+                        <div class="attack-pill">Угроза: утечка БД, перехват трафика</div>
+                    </article>
+                    <article class="glass-card accent-purple fragment">
+                        <div class="cia-letter">I</div>
+                        <h3>Integrity</h3>
+                        <div class="ru-sub">Целостность</div>
+                        <p>Неизменность и достоверность данных (SHA-256, ЭЦП, контроль версий).</p>
+                        <div class="attack-pill">Угроза: подмена данных, шифровальщики</div>
+                    </article>
+                    <article class="glass-card accent-cyan fragment">
+                        <div class="cia-letter">A</div>
+                        <h3>Availability</h3>
+                        <div class="ru-sub">Доступность</div>
+                        <p>Бесперебойная работа сервисов для легитимных лиц (Anti-DDoS, отказоустойчивость).</p>
+                        <div class="attack-pill">Угроза: DDoS-атаки, сбои оборудования</div>
+                    </article>
+                </div>
+                <div class="bottom-banner fragment">
+                    Дополнительные свойства: <strong>Аутентичность</strong> (подлинность источника) и <strong>Неотказуемость</strong> (невозможность оспорить действие).
                 </div>
                 <aside class="notes">
-                    Классическая триада CIA. На примерах: слив паролей — удар по C; подмена реквизитов в транзакции — удар по I; падение сервера под DDoS — удар по A.
+                    Разбираем каждое свойство на живых примерах: слив базы паролей бьёт по C, подмена реквизитов — по I, падение сайта под DDoS — по A.
                 </aside>
             </section>
 
-            <!-- 04. СУБЪЕКТЫ И ВЕКТОРЫ УГРОЗ -->
+            <!-- 04. ЛАНДШАФТ УГРОЗ -->
             <section>
-                <div class="section-tag">03 · ЛАНДШАФТ УГРОЗ</div>
-                <h2>Источники и векторы атак</h2>
+                <div class="slide-header">
+                    <span class="section-num">03 / АНАЛИЗ УГРОЗ</span>
+                    <h2>Источники и векторы атак</h2>
+                </div>
                 <div class="grid-2">
-                    <div class="card fragment">
-                        <span class="kicker">ВНЕШНИЕ И ВНУТРЕННИЕ</span>
-                        <h3>Нарушители (Threat Actors)</h3>
-                        <ul>
-                            <li><strong>Внешние:</strong> киберпреступники, APT-группировки, хактивисты.</li>
-                            <li><strong>Внутренние (инсайдеры):</strong> недовольные сотрудники или халатность персонала.</li>
+                    <article class="glass-card fragment">
+                        <span class="mono-tag">01 · THREAT ACTORS</span>
+                        <h3>Кто атакует систему?</h3>
+                        <ul class="clean-list">
+                            <li><strong>Внешние нарушители:</strong> киберпреступники, APT-группировки, хактивисты.</li>
+                            <li><strong>Внутренние (инсайдеры):</strong> умышленный слив данных или случайные ошибки сотрудников.</li>
                         </ul>
-                    </div>
-                    <div class="card fragment">
-                        <span class="kicker">ТОЧКИ ВХОДА</span>
-                        <h3>Основные векторы</h3>
-                        <ul>
-                            <li><strong>Социальная инженерия:</strong> фишинг, претекстинг, компрометация учётных записей.</li>
-                            <li><strong>Технические:</strong> эксплуатация 0-day/N-day уязвимостей, SQLi, XSS, RCE.</li>
+                    </article>
+                    <article class="glass-card fragment">
+                        <span class="mono-tag">02 · ATTACK VECTORS</span>
+                        <h3>Как проникают в систему?</h3>
+                        <ul class="clean-list">
+                            <li><strong>Социальная инженерия:</strong> фишинг, претекстинг, компрометация паролей.</li>
+                            <li><strong>Технические уязвимости:</strong> 0-day/N-day баги, SQL-инъекции, XSS, RCE.</li>
                         </ul>
-                    </div>
+                    </article>
+                    <article class="glass-card fragment">
+                        <span class="mono-tag">03 · NETWORK &amp; CLOUD</span>
+                        <h3>Сетевые и облачные риски</h3>
+                        <ul class="clean-list">
+                            <li><strong>Перехват и подмена:</strong> атаки типа Man-in-the-Middle (MITM), DNS-спуфинг.</li>
+                            <li><strong>Ошибки конфигурации:</strong> открытые S3-бакеты, незакрытые порты и API.</li>
+                        </ul>
+                    </article>
+                    <article class="glass-card fragment">
+                        <span class="mono-tag">04 · PHYSICAL</span>
+                        <h3>Физический уровень</h3>
+                        <ul class="clean-list">
+                            <li><strong>Оборудование:</strong> кража носителей, несанкционированный доступ в серверную.</li>
+                            <li><strong>Инфраструктура:</strong> отключение питания, пожар, отказ каналов связи.</li>
+                        </ul>
+                    </article>
                 </div>
                 <aside class="notes">
-                    По статистике большинство инцидентов начинается либо с фишинга (человеческий фактор), либо с непропатченных публичных сервисов.
+                    Классификация угроз: важно показать, что угрозы бывают не только «хакерскими» извне, но и внутренними, конфигурационными и физическими.
                 </aside>
+            </section>
+
+            <!-- 04b. НА ПРАКТИКЕ -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">04 / ПРАКТИКА</span>
+                    <h2>Три инцидента — три свойства CIA</h2>
+                    <p class="lead">Реальные атаки показывают, какое именно свойство информации нарушается.</p>
+                </div>
+                <div class="grid-3">
+                    <article class="glass-card accent-blue fragment">
+                        <span class="mono-tag">2017 · EQUIFAX</span>
+                        <h3>Утечка персональных данных</h3>
+                        <p>Незакрытая вовремя уязвимость в Apache Struts открыла доступ к данным около <strong class="count">147</strong> млн человек.</p>
+                        <div class="attack-pill">Удар по: Confidentiality</div>
+                    </article>
+                    <article class="glass-card accent-cyan fragment">
+                        <span class="mono-tag">2017 · WANNACRY</span>
+                        <h3>Шифровальщик-червь</h3>
+                        <p>Через уязвимость SMB (EternalBlue) заражено более <strong class="count">200</strong> тыс. компьютеров примерно в <strong class="count">150</strong> странах, включая больницы.</p>
+                        <div class="attack-pill">Удар по: Availability</div>
+                    </article>
+                    <article class="glass-card accent-purple fragment">
+                        <span class="mono-tag">2020 · SOLARWINDS</span>
+                        <h3>Атака на цепочку поставок</h3>
+                        <p>Вредоносный код встроили в обновление Orion: заражённую версию получили около <strong class="count">18</strong> тыс. организаций.</p>
+                        <div class="attack-pill">Удар по: Integrity</div>
+                    </article>
+                </div>
+                <aside class="notes">
+                    Equifax — не обновлён компонент (C). WannaCry — парализованы системы (A). SolarWinds — подменено доверенное обновление (I). Цифры округлённые.
+                </aside>
+            </section>
+
+            <!-- 04c. ДОСТУП -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">05 / ДОСТУП И АУТЕНТИФИКАЦИЯ</span>
+                    <h2>Модель AAA: кто ты, что можно, что сделал</h2>
+                </div>
+                <div class="grid-3">
+                    <article class="glass-card accent-blue fragment">
+                        <span class="mono-tag">AUTHENTICATION</span>
+                        <h3>Кто ты?</h3>
+                        <p>Подтверждение личности: пароль или парольная фраза, passkey, биометрия, аппаратный ключ.</p>
+                    </article>
+                    <article class="glass-card accent-purple fragment">
+                        <span class="mono-tag">AUTHORIZATION</span>
+                        <h3>Что тебе можно?</h3>
+                        <p>Права по ролям (RBAC) или атрибутам (ABAC) по принципу минимальных привилегий.</p>
+                    </article>
+                    <article class="glass-card accent-cyan fragment">
+                        <span class="mono-tag">ACCOUNTING</span>
+                        <h3>Что ты сделал?</h3>
+                        <p>Журналы действий, аудит и корреляция событий в SIEM — основа неотказуемости.</p>
+                    </article>
+                </div>
+                <div class="bottom-banner fragment">
+                    <strong>MFA</strong> сочетает факторы: <strong>знаю</strong> (пароль) + <strong>имею</strong> (токен, passkey) + <strong>являюсь</strong> (биометрия). Для паролей длина важнее «хитрой» сложности.
+                </div>
+                <aside class="notes">AAA закрывает расширение триады: аутентичность и неотказуемость. Рекомендации по паролям — NIST SP 800-63B.</aside>
+            </section>
+
+            <!-- 04d. КРИПТОГРАФИЯ -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">06 / КРИПТОГРАФИЯ</span>
+                    <h2>Три кита криптографии</h2>
+                </div>
+                <div class="grid-3">
+                    <article class="glass-card accent-blue fragment">
+                        <span class="mono-tag">СИММЕТРИЧНАЯ</span>
+                        <h3>Один ключ (AES)</h3>
+                        <p>Быстро шифрует большие объёмы данных. Сложность — безопасно передать ключ.</p>
+                    </article>
+                    <article class="glass-card accent-purple fragment">
+                        <span class="mono-tag">АСИММЕТРИЧНАЯ</span>
+                        <h3>Пара ключей (RSA, ECC)</h3>
+                        <p>Открытый ключ шифрует, закрытый расшифровывает. Основа обмена ключами и ЭЦП.</p>
+                    </article>
+                    <article class="glass-card accent-cyan fragment">
+                        <span class="mono-tag">ХЕШ-ФУНКЦИИ</span>
+                        <h3>Отпечаток (SHA-256)</h3>
+                        <p>Необратимы. Контроль целостности; пароли хранят в виде хешей с солью (bcrypt, Argon2).</p>
+                    </article>
+                </div>
+                <div class="bottom-banner fragment">
+                    <strong>TLS</strong> объединяет всё: асимметрия — для обмена ключом, симметрия — для трафика, подписи и хеши — для подлинности и целостности.
+                </div>
+                <aside class="notes">Показать на примере HTTPS: замок в браузере = связка трёх механизмов.</aside>
             </section>
 
             <!-- 05. УПРАВЛЕНИЕ РИСКАМИ -->
             <section>
-                <div class="section-tag">04 · РИСК-ОРИЕНТИРОВАННЫЙ ПОДХОД</div>
-                <h2>Связь: Актив — Угроза — Уязвимость — Риск</h2>
-                <div class="flow-row">
-                    <div class="flow-box">
+                <div class="slide-header">
+                    <span class="section-num">07 / УПРАВЛЕНИЕ РИСКАМИ</span>
+                    <h2>Формула и стратегии обработки рисков</h2>
+                </div>
+                <div class="risk-chain">
+                    <div class="chain-node">
                         <strong>Актив</strong>
-                        <span>Что защищаем (БД, код, репутация)</span>
+                        <span>Ценные данные или сервис</span>
                     </div>
-                    <div class="arrow">+</div>
-                    <div class="flow-box">
+                    <div class="chain-op">+</div>
+                    <div class="chain-node">
                         <strong>Уязвимость</strong>
-                        <span>Слабость в коде, конфиге или процессе</span>
+                        <span>Слабое место в защите</span>
                     </div>
-                    <div class="arrow">+</div>
-                    <div class="flow-box">
+                    <div class="chain-op">+</div>
+                    <div class="chain-node">
                         <strong>Угроза</strong>
-                        <span>Потенциальное воздействие на актив</span>
+                        <span>Потенциальная атака или сбой</span>
                     </div>
                 </div>
-                <div class="formula-box fragment">
-                    <span>Risk</span> = <strong>Likelihood</strong> (Вероятность) × <strong>Impact</strong> (Ущерб)
+                <div class="formula-bar fragment">
+                    <span>RISK</span> = <strong>PROBABILITY</strong> (Вероятность) × <strong>IMPACT</strong> (Ущерб)
                 </div>
-                <div class="strategies fragment">
-                    <div><strong>Снижение (Mitigate):</strong> внедрение мер защиты</div>
-                    <div><strong>Передача (Transfer):</strong> киберстрахование, аутсорс</div>
-                    <div><strong>Избежание (Avoid):</strong> отказ от рискованного сервиса</div>
-                    <div><strong>Принятие (Accept):</strong> если защита дороже ущерба</div>
+                <div class="grid-4 fragment">
+                    <div class="mini-card accent-blue">
+                        <h4>Снижение</h4>
+                        <p>Внедрение технических и организационных мер защиты.</p>
+                    </div>
+                    <div class="mini-card accent-purple">
+                        <h4>Передача</h4>
+                        <p>Киберстрахование или передача защиты на аутсорс (MSSP).</p>
+                    </div>
+                    <div class="mini-card accent-cyan">
+                        <h4>Избежание</h4>
+                        <p>Отказ от процесса или технологии с критическим риском.</p>
+                    </div>
+                    <div class="mini-card accent-pink">
+                        <h4>Принятие</h4>
+                        <p>Осознанное согласие, если защита дороже возможного ущерба.</p>
+                    </div>
                 </div>
                 <aside class="notes">
-                    Абсолютной безопасности не существует — цель концепции ИБ в том, чтобы привести риски к приемлемому для организации уровню.
+                    Абсолютной защиты не существует — задача специалиста по ИБ свести остаточный риск к уровню, приемлемому для организации.
                 </aside>
+            </section>
+
+            <!-- 05b. КАЛЬКУЛЯТОР -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">08 / ПРАКТИКУМ</span>
+                    <h2>Посчитай риск сам</h2>
+                    <p class="lead">Риск = вероятность × ущерб. Двигай ползунки или выбери сценарий.</p>
+                </div>
+                <div class="calc" data-prevent-swipe>
+                    <div class="glass-card calc-controls">
+                        <label>Вероятность: <b id="r-p-val">3</b> / 5
+                            <input type="range" id="r-p" min="1" max="5" value="3">
+                        </label>
+                        <label>Ущерб: <b id="r-i-val">3</b> / 5
+                            <input type="range" id="r-i" min="1" max="5" value="3">
+                        </label>
+                        <div class="preset-row">
+                            <button type="button" class="preset" data-p="4" data-i="4">Фишинг в бухгалтерии</button>
+                            <button type="button" class="preset" data-p="1" data-i="5">Пожар в серверной</button>
+                            <button type="button" class="preset" data-p="3" data-i="1">Сбой старого принтера</button>
+                        </div>
+                    </div>
+                    <div class="glass-card calc-result lvl-mid">
+                        <div class="risk-score" id="r-score">9</div>
+                        <div class="risk-level" id="r-level">Средний</div>
+                        <div class="risk-meter"><i id="r-meter"></i></div>
+                        <p id="r-strat"></p>
+                    </div>
+                </div>
+                <aside class="notes">Интерактив: показать, как один и тот же уровень риска требует разных стратегий — принятие, снижение, передача, избежание.</aside>
             </section>
 
             <!-- 06. ЭШЕЛОНИРОВАННАЯ ОБОРОНА -->
             <section>
-                <div class="section-tag">05 · АРХИТЕКТУРА ЗАЩИТЫ</div>
-                <h2>Defense in Depth (Эшелонированная оборона)</h2>
-                <p class="lead">Компрометация одного рубежа не должна давать атакующему полный контроль над системой.</p>
-                <div class="stack">
-                    <div class="stack-item fragment" style="--w: 64%;">
-                        <span>05 · ДАННЫЕ</span>
-                        <small>Шифрование at-rest &amp; in-transit, DLP, маскирование</small>
+                <div class="slide-header">
+                    <span class="section-num">09 / АРХИТЕКТУРА ЗАЩИТЫ</span>
+                    <h2>Defense in Depth (Эшелонированная оборона)</h2>
+                    <p class="lead">Несколько независимых рубежей: взлом одного уровня не открывает доступ ко всей системе.</p>
+                </div>
+                <div class="pyramid-stack">
+                    <div class="pyramid-layer fragment" style="--layer-w: 62%;">
+                        <span class="layer-id">05 · ДАННЫЕ</span>
+                        <span class="layer-desc">Шифрование (at-rest / in-transit), DLP, токенизация</span>
                     </div>
-                    <div class="stack-item fragment" style="--w: 73%;">
-                        <span>04 · ПРИЛОЖЕНИЯ</span>
-                        <small>DevSecOps, SAST/DAST, WAF, валидация ввода</small>
+                    <div class="pyramid-layer fragment" style="--layer-w: 71.5%;">
+                        <span class="layer-id">04 · ПРИЛОЖЕНИЯ</span>
+                        <span class="layer-desc">DevSecOps, SAST/DAST, WAF, строгая валидация ввода</span>
                     </div>
-                    <div class="stack-item fragment" style="--w: 82%;">
-                        <span>03 · ХОСТЫ И ОС</span>
-                        <small>Hardening, патч-менеджмент, EDR/XDR, контроль привилегий</small>
+                    <div class="pyramid-layer fragment" style="--layer-w: 81%;">
+                        <span class="layer-id">03 · ХОСТЫ И ОС</span>
+                        <span class="layer-desc">Hardening, своевременные патчи, EDR/XDR, контроль прав</span>
                     </div>
-                    <div class="stack-item fragment" style="--w: 91%;">
-                        <span>02 · СЕТЬ</span>
-                        <small>Сегментация (VLAN/VRF), NGFW, IDS/IPS, VPN</small>
+                    <div class="pyramid-layer fragment" style="--layer-w: 90.5%;">
+                        <span class="layer-id">02 · СЕТЬ</span>
+                        <span class="layer-desc">Сегментация (VLAN), NGFW, IDS/IPS, защищённые VPN</span>
                     </div>
-                    <div class="stack-item fragment" style="--w: 100%;">
-                        <span>01 · ФИЗИЧЕСКИЙ УРОВЕНЬ И ПОЛИТИКИ</span>
-                        <small>СКУД, видеонаблюдение, регламенты и обучение</small>
+                    <div class="pyramid-layer fragment" style="--layer-w: 100%;">
+                        <span class="layer-id">01 · ПЕРИМЕТР И ПОЛИТИКИ</span>
+                        <span class="layer-desc">Физический доступ (СКУД), регламенты, обучение сотрудников</span>
                     </div>
                 </div>
                 <aside class="notes">
-                    Принцип луковицы: если злоумышленник прошёл периметр сети, его останавливают сегментация, харденинг ОС, права доступа и шифрование самих данных.
+                    Принцип «луковицы»: даже если злоумышленник прошёл сетевой периметр, его остановят сегментация, харденинг хоста и шифрование самих данных.
                 </aside>
             </section>
 
             <!-- 07. ZERO TRUST -->
             <section>
-                <div class="section-tag">06 · СОВРЕМЕННАЯ ПАРАДИГМА</div>
-                <h2>Zero Trust Architecture (Нулевое доверие)</h2>
-                <p class="lead">Отказ от модели «периметра»: внутри сети больше нет автоматически доверенных узлов.</p>
+                <div class="slide-header">
+                    <span class="section-num">10 / СОВРЕМЕННАЯ ПАРАДИГМА</span>
+                    <h2>Zero Trust (Модель нулевого доверия)</h2>
+                    <p class="lead">«Никому не доверяй, всегда проверяй» — внутри корпоративной сети больше нет безопасной зоны по умолчанию.</p>
+                </div>
                 <div class="grid-3">
-                    <div class="card fragment">
+                    <article class="glass-card accent-cyan fragment">
+                        <span class="mono-tag">ПРИНЦИП 01</span>
                         <h3>Verify Explicitly</h3>
-                        <p>Всегда аутентифицировать и авторизовать по всем параметрам: личность, устройство, геолокация, состояние ОС.</p>
-                    </div>
-                    <div class="card fragment">
+                        <p>Проверка каждого запроса по контексту: личность (MFA), состояние устройства, геолокация и уровень риска.</p>
+                    </article>
+                    <article class="glass-card accent-blue fragment">
+                        <span class="mono-tag">ПРИНЦИП 02</span>
                         <h3>Least Privilege</h3>
-                        <p>Выдавать минимально необходимые права (JIT / JEA — доступ только на нужное время и задачу).</p>
-                    </div>
-                    <div class="card fragment">
+                        <p>Минимально необходимые права доступа только на время выполнения конкретной задачи (JIT / JEA).</p>
+                    </article>
+                    <article class="glass-card accent-purple fragment">
+                        <span class="mono-tag">ПРИНЦИП 03</span>
                         <h3>Assume Breach</h3>
-                        <p>Проектировать систему исходя из того, что взлом уже произошёл: микросегментация и сквозное шифрование.</p>
-                    </div>
+                        <p>Проектирование с расчётом, что взлом уже произошёл: микросегментация, сквозное шифрование и аналитика.</p>
+                    </article>
                 </div>
                 <aside class="notes">
-                    Zero Trust особенно актуален из-за облаков, удалённой работы и микросервисов, где жёсткого корпоративного периметра больше нет.
+                    Переход от замковой модели («крепость со рвом») к проверке каждого сеанса актуален из-за облаков, удалённой работы и микросервисов.
                 </aside>
             </section>
 
-            <!-- 08. ПРИНЦИПЫ ПРОЕКТИРОВАНИЯ -->
+            <!-- 08. ИНЖЕНЕРНЫЕ ПРИНЦИПЫ -->
             <section>
-                <div class="section-tag">07 · ИНЖЕНЕРНЫЕ ПРИНЦИПЫ</div>
-                <h2>Базовые принципы безопасных систем</h2>
+                <div class="slide-header">
+                    <span class="section-num">11 / ИНЖЕНЕРНЫЕ ПРИНЦИПЫ</span>
+                    <h2>Принципы проектирования защищённых систем</h2>
+                </div>
                 <div class="grid-2">
-                    <div class="card">
+                    <article class="glass-card">
                         <h3>Разделение обязанностей (SoD)</h3>
-                        <p>Критическая операция требует участия нескольких ролей (разработчик не выкатывает код в прод без ревью).</p>
-                    </div>
-                    <div class="card">
-                        <h3>Безопасность по умолчанию (Fail-Safe)</h3>
-                        <p>При сбое система переходит в закрытое состояние (Deny by Default), а не открывает доступ.</p>
-                    </div>
-                    <div class="card">
+                        <p>Критическое действие требует участия нескольких ролей — один человек не может единолично изменить систему и скрыть следы.</p>
+                    </article>
+                    <article class="glass-card">
+                        <h3>Fail-Safe Defaults</h3>
+                        <p>При сбое система переходит в закрытое безопасное состояние («запрещено всё, что явно не разрешено»).</p>
+                    </article>
+                    <article class="glass-card">
                         <h3>Минимизация поверхности атаки</h3>
-                        <p>Отключение неиспользуемых портов, служб, пакетов и лишних API-эндпоинтов.</p>
-                    </div>
-                    <div class="card">
+                        <p>Отключение неиспользуемых сервисов, портов, зависимостей и избыточных прав администратора.</p>
+                    </article>
+                    <article class="glass-card">
                         <h3>Security by Design</h3>
-                        <p>Встраивание требований ИБ на этапе проектирования архитектуры, а не «костылями» после релиза.</p>
-                    </div>
+                        <p>Встраивание требований безопасности с первого дня архитектуры, а не добавление «костылей» перед релизом.</p>
+                    </article>
                 </div>
                 <aside class="notes">
-                    Эти принципы сформулированы ещё Зальцером и Шрёдером и лежат в основе безопасной разработки (SDL) и системного администрирования.
+                    Классические принципы Зальцера и Шрёдера — база для системного администрирования и безопасной разработки (DevSecOps).
                 </aside>
             </section>
 
-            <!-- 09. НОРМАТИВНАЯ И МЕТОДОЛОГИЧЕСКАЯ БАЗА -->
+            <!-- 09. СТАНДАРТЫ И РЕГУЛЯТОРИКА -->
             <section>
-                <div class="section-tag">08 · СТАНДАРТЫ И РЕГУЛЯТОРИКА</div>
-                <h2>На чём строится система управления ИБ?</h2>
+                <div class="slide-header">
+                    <span class="section-num">12 / СТАНДАРТЫ И ПРАВО</span>
+                    <h2>Нормативная и методологическая база</h2>
+                </div>
                 <div class="grid-3">
-                    <div class="card border-blue">
-                        <span class="kicker">МЕЖДУНАРОДНЫЙ СТАНДАРТ</span>
+                    <article class="glass-card accent-blue">
+                        <span class="mono-tag">МЕЖДУНАРОДНЫЙ СТАНДАРТ</span>
                         <h3>ISO/IEC 27001</h3>
-                        <p>Требования к созданию, внедрению и постоянному улучшению системы менеджмента ИБ (СМИБ / ISMS).</p>
-                    </div>
-                    <div class="card border-purple">
-                        <span class="kicker">ФРЕЙМВОРК КИБЕРБЕЗОПАСНОСТИ</span>
+                        <p>Построение, аудит и непрерывное улучшение Системы менеджмента информационной безопасности (СМИБ).</p>
+                    </article>
+                    <article class="glass-card accent-purple">
+                        <span class="mono-tag">ФРЕЙМВОРК NIST</span>
                         <h3>NIST CSF 2.0</h3>
                         <p>6 ключевых функций: Govern, Identify, Protect, Detect, Respond, Recover.</p>
-                    </div>
-                    <div class="card border-cyan">
-                        <span class="kicker">ПРАВО И КОМПЛАЕНС</span>
-                        <h3>Законодательство</h3>
-                        <p>Защита персональных данных, критической информационной инфраструктуры (КИИ) и отраслевые стандарты (PCI DSS).</p>
-                    </div>
+                    </article>
+                    <article class="glass-card accent-cyan">
+                        <span class="mono-tag">ЗАКОНОДАТЕЛЬСТВО</span>
+                        <h3>Право и комплаенс</h3>
+                        <p>Защита персональных данных, критической инфраструктуры (КИИ) и отраслевые требования (PCI DSS).</p>
+                    </article>
                 </div>
                 <aside class="notes">
-                    Концепция ИБ всегда опирается на стандарты (ISO 27001, NIST) и требования национального законодательства по защите персональных данных и гостайны/КИИ.
+                    Концепция ИБ опирается не только на технику, но и на стандарты управления (ISO 27001, NIST) и требования закона.
                 </aside>
             </section>
 
-            <!-- 10. УПРАВЛЕНИЕ ИНЦИДЕНТАМИ -->
+            <!-- 10. РЕАГИРОВАНИЕ НА ИНЦИДЕНТЫ -->
             <section>
-                <div class="section-tag">09 · ОПЕРАЦИОННАЯ БЕЗОПАСНОСТЬ (SOC)</div>
-                <h2>Цикл реагирования на инциденты (IR)</h2>
-                <div class="timeline">
-                    <div class="step fragment">
-                        <div class="step-idx">1</div>
+                <div class="slide-header">
+                    <span class="section-num">13 / ОПЕРАЦИОННАЯ ИБ (SOC)</span>
+                    <h2>Жизненный цикл реагирования на инциденты</h2>
+                </div>
+                <div class="ir-timeline">
+                    <div class="ir-step fragment">
+                        <div class="ir-num">01</div>
                         <h4>Подготовка</h4>
-                        <p>Плейбуки, настройка логирования и SIEM.</p>
+                        <p>Плейбуки, логирование, настройка SIEM и обучение команды.</p>
                     </div>
-                    <div class="step fragment">
-                        <div class="step-idx">2</div>
+                    <div class="ir-step fragment">
+                        <div class="ir-num">02</div>
                         <h4>Обнаружение</h4>
-                        <p>Анализ алертов, триаж и подтверждение инцидента.</p>
+                        <p>Мониторинг алертов, триаж и подтверждение атаки.</p>
                     </div>
-                    <div class="step fragment">
-                        <div class="step-idx">3</div>
+                    <div class="ir-step fragment">
+                        <div class="ir-num">03</div>
                         <h4>Локализация</h4>
-                        <p>Изоляция заражённых хостов и блокировка учёток.</p>
+                        <p>Изоляция скомпрометированных узлов и блокировка учёток.</p>
                     </div>
-                    <div class="step fragment">
-                        <div class="step-idx">4</div>
-                        <h4>Устранение и восстановление</h4>
-                        <p>Удаление вредоноса, патчинг, возврат из бэкапов.</p>
+                    <div class="ir-step fragment">
+                        <div class="ir-num">04</div>
+                        <h4>Восстановление</h4>
+                        <p>Удаление угроз, патчинг уязвимостей, возврат из бэкапов.</p>
                     </div>
-                    <div class="step fragment">
-                        <div class="step-idx">5</div>
-                        <h4>Lessons Learned</h4>
-                        <p>Разбор причин (Post-Mortem) и усиление правил.</p>
+                    <div class="ir-step fragment">
+                        <div class="ir-num">05</div>
+                        <h4>Post-Mortem</h4>
+                        <p>Разбор причин инцидента и усиление правил защиты.</p>
                     </div>
                 </div>
                 <aside class="notes">
-                    Цикл реагирования по NIST SP 800-61: главная цель — сократить время обнаружения (MTTD) и время реагирования (MTTR).
+                    Цикл реагирования на основе NIST SP 800-61 и модели SANS: главная метрика эффективности — снижение времени обнаружения (MTTD) и устранения (MTTR).
                 </aside>
             </section>
 
-            <!-- 11. ВЫВОДЫ -->
+            <!-- 10b. КИБЕРГИГИЕНА -->
             <section>
-                <div class="section-tag">10 · РЕЗЮМЕ</div>
-                <h2>Ключевые тезисы концепции ИБ</h2>
-                <div class="summary-list">
-                    <div class="summary-row">
-                        <span class="num">01</span>
-                        <p><strong>Баланс триады CIA:</strong> меры защиты подбираются под ценность актива и критичность конфиденциальности, целостности или доступности.</p>
+                <div class="slide-header">
+                    <span class="section-num">14 / КИБЕРГИГИЕНА</span>
+                    <h2>Что можно сделать уже сегодня</h2>
+                </div>
+                <div class="grid-4">
+                    <article class="glass-card accent-blue fragment">
+                        <span class="mono-tag">01 · ДОСТУП</span>
+                        <h3>Пароли и MFA</h3>
+                        <p>Менеджер паролей, уникальный пароль на каждый сервис, двухфакторка везде, где можно.</p>
+                    </article>
+                    <article class="glass-card accent-purple fragment">
+                        <span class="mono-tag">02 · ПАТЧИ</span>
+                        <h3>Обновления</h3>
+                        <p>Автообновление ОС, браузера и приложений: так закрывают уязвимости вроде WannaCry.</p>
+                    </article>
+                    <article class="glass-card accent-cyan fragment">
+                        <span class="mono-tag">03 · ФИШИНГ</span>
+                        <h3>Думай до клика</h3>
+                        <p>Проверяй адрес отправителя и ссылку, не открывай неожиданные вложения, перепроверяй срочные просьбы.</p>
+                    </article>
+                    <article class="glass-card accent-pink fragment">
+                        <span class="mono-tag">04 · БЭКАПЫ</span>
+                        <h3>Правило 3-2-1</h3>
+                        <p>3 копии, 2 типа носителей, 1 копия вне основного места. Восстановление нужно тестировать.</p>
+                    </article>
+                </div>
+                <aside class="notes">Практическая часть для аудитории: четыре привычки, которые закрывают большую часть бытовых рисков.</aside>
+            </section>
+
+            <!-- 11. ИТОГИ -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">15 / ВЫВОДЫ</span>
+                    <h2>Безопасность — это непрерывный процесс</h2>
+                </div>
+                <div class="summary-stack">
+                    <div class="summary-item fragment">
+                        <span class="sum-idx">01</span>
+                        <div>
+                            <strong>Баланс триады CIA:</strong> меры защиты выбираются соразмерно ценности актива и критичности угроз.
+                        </div>
                     </div>
-                    <div class="summary-row">
-                        <span class="num">02</span>
-                        <p><strong>Непрерывный процесс:</strong> ИБ — это не разовый проект, а постоянный цикл оценки рисков, мониторинга и адаптации (PDCA).</p>
+                    <div class="summary-item fragment">
+                        <span class="sum-idx">02</span>
+                        <div>
+                            <strong>Синергия компонентов:</strong> технологии работают эффективно только в связке с регламентами и обученными людьми.
+                        </div>
                     </div>
-                    <div class="summary-row">
-                        <span class="num">03</span>
-                        <p><strong>Глубина и нулевое доверие:</strong> сочетание эшелонированной обороны с проверкой каждого запроса минимизирует радиус поражения при атаке.</p>
+                    <div class="summary-item fragment">
+                        <span class="sum-idx">03</span>
+                        <div>
+                            <strong>Глубина и нулевое доверие:</strong> эшелонированная оборона и постоянная верификация минимизируют ущерб от атак.
+                        </div>
                     </div>
                 </div>
                 <aside class="notes">
-                    Подведение итогов перед вопросами аудитории и преподавателя.
+                    Краткое резюме перед ответами на вопросы аудитории и преподавателя.
                 </aside>
             </section>
 
-            <!-- 12. ФИНАЛ -->
-            <section class="title-slide">
-                <div class="badge">Конец презентации</div>
+            <!-- 11a. КВИЗ -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">16 / КВИЗ</span>
+                    <h2>Проверим себя</h2>
+                </div>
+                <div class="glass-card quiz" id="quiz" data-prevent-swipe></div>
+                <aside class="notes">Мини-викторина из 4 вопросов. Можно предложить ответить залу, а затем нажать на вариант.</aside>
+            </section>
+
+            <!-- 11b. ИСТОЧНИКИ -->
+            <section>
+                <div class="slide-header">
+                    <span class="section-num">17 / ИСТОЧНИКИ</span>
+                    <h2>Использованные материалы</h2>
+                </div>
+                <article class="glass-card single-card">
+                    <ul class="clean-list">
+                        <li><strong>ISO/IEC 27001:2022</strong> — системы менеджмента информационной безопасности.</li>
+                        <li><strong>NIST Cybersecurity Framework 2.0</strong> (2024).</li>
+                        <li><strong>NIST SP 800-61</strong> — Computer Security Incident Handling Guide.</li>
+                        <li><strong>NIST SP 800-207</strong> — Zero Trust Architecture (2020).</li>
+                        <li><strong>NIST SP 800-63B</strong> — Digital Identity Guidelines (аутентификация).</li>
+                        <li><strong>FIPS 197 (AES)</strong> и <strong>FIPS 180-4 (SHA-2)</strong>.</li>
+                        <li><strong>Saltzer J., Schroeder M.</strong> — The Protection of Information in Computer Systems (1975).</li>
+                    </ul>
+                </article>
+                <aside class="notes">Список источников. Если спросят про цифры инцидентов — они округлены по открытым публикациям.</aside>
+            </section>
+
+            <!-- 12. ФИНАЛЬНЫЙ СЛАЙД -->
+            <section class="slide-hero">
+                <div class="hero-glow"></div>
+                <div class="eyebrow-pill">INFORMATION SECURITY</div>
                 <h1>
                     Спасибо за<br>
-                    <span class="accent-gradient">внимание!</span>
+                    <span class="text-gradient">внимание!</span>
                 </h1>
-                <p class="subtitle">Готов ответить на ваши вопросы</p>
-                <div class="pill-row">
-                    <span>Q&amp;A</span>
-                    <span>Information Security</span>
+                <p class="hero-desc">
+                    Надёжная защита начинается с системного подхода.
+                </p>
+                <div class="chip-row">
+                    <span class="chip">ВОПРОСЫ</span>
+                    <span class="chip">ОБСУЖДЕНИЕ</span>
                 </div>
                 <aside class="notes">
-                    Завершение выступления и переход к вопросам.
+                    Завершение доклада. Переход к вопросам.
                 </aside>
             </section>
 
