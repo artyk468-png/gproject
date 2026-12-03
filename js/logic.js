@@ -24,6 +24,9 @@ function initSpotlight() {
   }, { passive: true });
 }
 
+let fxHue = 200, fxHueTarget = 200;
+const mouse = { x: -9999, y: -9999 };
+
 function initParticles() {
   const canvas = document.createElement('canvas');
   canvas.id = 'fx-canvas';
@@ -31,55 +34,73 @@ function initParticles() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let w = 0, h = 0, dpr = 1, nodes = [], raf = 0;
+  let w = 0, h = 0, nodes = [], pulses = [], raf = 0;
+  const seg = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(70, Math.round((w * h) / 20000));
+    const count = Math.min(80, Math.round((w * h) / 18000));
     nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      r: Math.random() * 1.4 + 0.6,
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
+      r: Math.random() * 1.5 + 0.6, o: [0, 45, -35][(Math.random() * 3) | 0],
     }));
+    pulses = [];
   }
 
   function frame() {
+    fxHue += (fxHueTarget - fxHue) * 0.04;
     ctx.clearRect(0, 0, w, h);
-    const maxD = 140;
+    ctx.lineWidth = 1;
+    const maxD = 150;
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
+      const mdx = mouse.x - a.x, mdy = mouse.y - a.y, md = Math.hypot(mdx, mdy);
+      if (md < 190) { a.vx += mdx * 0.00001; a.vy += mdy * 0.00001; }
+      if (Math.hypot(a.vx, a.vy) > 0.55) { a.vx *= 0.97; a.vy *= 0.97; }
       a.x += a.vx; a.y += a.vy;
       if (a.x < 0 || a.x > w) a.vx *= -1;
       if (a.y < 0 || a.y > h) a.vy *= -1;
-      ctx.fillStyle = 'rgba(96, 165, 250, 0.55)';
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-      ctx.fill();
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const col = fxHue + a.o;
+      ctx.fillStyle = `hsla(${col}, 90%, 68%, 0.6)`;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
+      if (md < 160) {
+        ctx.strokeStyle = `hsla(${col}, 95%, 70%, ${(1 - md / 160) * 0.4})`;
+        seg(a.x, a.y, mouse.x, mouse.y);
+      }
+      for (let k = i + 1; k < nodes.length; k++) {
+        const b = nodes[k], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < maxD) {
-          ctx.strokeStyle = `rgba(6, 182, 212, ${(1 - d / maxD) * 0.22})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
+          ctx.strokeStyle = `hsla(${col}, 90%, 62%, ${(1 - d / maxD) * 0.24})`;
+          seg(a.x, a.y, b.x, b.y);
         }
       }
+    }
+    // «пакеты данных», бегущие по связям
+    for (let n = 0; n < 4 && pulses.length < 6; n++) {
+      const a = (Math.random() * nodes.length) | 0, b = (Math.random() * nodes.length) | 0;
+      if (a !== b && Math.random() < 0.05 && Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y) < maxD) pulses.push({ a, b, t: 0 });
+    }
+    pulses = pulses.filter((p) => p.t < 1 && nodes[p.a] && nodes[p.b]);
+    for (const p of pulses) {
+      p.t += 0.025;
+      const A = nodes[p.a], B = nodes[p.b];
+      const x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;
+      ctx.fillStyle = `hsla(${fxHue + 20}, 100%, 70%, 0.22)`;
+      ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = `hsla(${fxHue + 20}, 100%, 82%, 0.95)`;
+      ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 6.2832); ctx.fill();
     }
     raf = requestAnimationFrame(frame);
   }
 
   resize();
   window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
   document.addEventListener('visibilitychange', () => {
     cancelAnimationFrame(raf);
     if (!document.hidden) raf = requestAnimationFrame(frame);
@@ -341,7 +362,7 @@ function initQuiz() {
     if (n >= Q.length) {
       const msg = score === Q.length ? 'Отлично — ты готов к вопросам!' : score >= 2 ? 'Хорошо, осталось повторить пару тем.' : 'Стоит ещё раз пройтись по слайдам.';
       root.innerHTML = `<span class="mono-tag">РЕЗУЛЬТАТ</span><div class="quiz-q">${score} из ${Q.length}</div><p>${msg}</p><div class="quiz-foot"><span></span><button type="button" class="preset quiz-next" id="quiz-again">Ещё раз</button></div>`;
-      if (score === Q.length) sfx.win();
+      if (score === Q.length) { sfx.win(); [0.25, 0.5, 0.75].forEach((f, k) => setTimeout(() => fxBurst(innerWidth * f, innerHeight * 0.4, 70, 8), k * 220)); }
       return;
     }
     const q = Q[n]; locked = false;
@@ -357,7 +378,8 @@ function initQuiz() {
     if (!b || locked) return;
     locked = true;
     const q = Q[n], ok = +b.dataset.k === q.a;
-    if (ok) { score++; sfx.correct(); } else sfx.wrong();
+    const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (ok) { score++; sfx.correct(); fxBurst(cx, cy, 46, 6, [140, 170, 190]); } else { sfx.wrong(); fxBurst(cx, cy, 22, 3, [350, 0, 15]); }
     root.querySelectorAll('.quiz-opt').forEach((x, idx) => {
       x.disabled = true;
       if (idx === q.a) x.classList.add('is-right'); else if (x === b) x.classList.add('is-wrong');
@@ -380,3 +402,112 @@ function initExtras() {
   initCounters(); initTimer(); initCalc(); initQuiz();
 }
 initExtras();
+
+// ===== v5: HUD, смена оттенка по слайдам, wipe, scramble, искры, параллакс =====
+const sparks = [];
+let topCtx = null, topRaf = 0;
+
+function fxBurst(x, y, n = 40, power = 5, hues = null) {
+  if (reduceMotion) return;
+  if (!topCtx) {
+    const cv = document.createElement('canvas');
+    cv.id = 'fx-top';
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    document.body.appendChild(cv);
+    window.addEventListener('resize', () => { cv.width = window.innerWidth; cv.height = window.innerHeight; });
+    topCtx = cv.getContext('2d');
+  }
+  const hs = hues || [fxHue - 20, fxHue, fxHue + 60];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = Math.random() * power + 1;
+    sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, life: 1, r: Math.random() * 2 + 1.2, h: hs[(Math.random() * hs.length) | 0] });
+  }
+  if (!topRaf) topRaf = requestAnimationFrame(drawSparks);
+}
+
+function drawSparks() {
+  const c = topCtx.canvas;
+  topCtx.clearRect(0, 0, c.width, c.height);
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.vy += 0.12; p.x += p.vx; p.y += p.vy; p.life -= 0.016;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    topCtx.fillStyle = `hsla(${p.h}, 95%, 65%, ${p.life})`;
+    topCtx.beginPath(); topCtx.arc(p.x, p.y, p.r, 0, 6.2832); topCtx.fill();
+  }
+  topRaf = sparks.length ? requestAnimationFrame(drawSparks) : 0;
+  if (!topRaf) topCtx.clearRect(0, 0, c.width, c.height);
+}
+
+function scramble(el) {
+  if (reduceMotion) return;
+  const txt = el.dataset.orig ?? (el.dataset.orig = el.textContent);
+  const chars = '01<>/[]#$%&ABCDEF';
+  const t0 = performance.now(), D = 650;
+  (function step(t) {
+    const k = Math.min((t - t0) / D, 1);
+    let out = '';
+    for (let i = 0; i < txt.length; i++) out += (txt[i] === ' ' || i < txt.length * k) ? txt[i] : chars[(Math.random() * chars.length) | 0];
+    el.textContent = k < 1 ? out : txt;
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+function initFX2() {
+  const root = document.documentElement;
+  const pad = (n) => String(n).padStart(2, '0');
+
+  // HUD: уголки и статус-строка
+  const hud = document.createElement('div');
+  hud.className = 'fx-hud';
+  hud.innerHTML = '<i></i><i></i><i></i><i></i><span class="hud-status"><b></b><em></em></span>';
+  document.body.appendChild(hud);
+  const status = hud.querySelector('em');
+  const wipe = document.createElement('div');
+  wipe.className = 'fx-wipe';
+  document.body.appendChild(wipe);
+
+  let prevH = 0;
+  function setHue(i) {
+    const t = i % 20, k = t <= 10 ? t : 20 - t;
+    fxHueTarget = 195 + k * 9;
+    root.style.setProperty('--hue', fxHueTarget);
+  }
+  function setStatus(i) { status.textContent = `NODE ${pad(i + 1)}/${pad(deck.getTotalSlides())} // ONLINE`; }
+  function scrambleSlide(slide) { slide?.querySelectorAll('.section-num, .eyebrow-pill').forEach(scramble); }
+
+  const start = () => { setHue(0); setStatus(0); scrambleSlide(deck.getCurrentSlide()); };
+  deck.isReady() ? start() : deck.on('ready', start);
+
+  deck.on('slidechanged', (e) => {
+    const i = e.indexh || 0;
+    setHue(i); setStatus(i);
+    wipe.classList.remove('go', 'back'); void wipe.offsetWidth;
+    wipe.classList.add('go'); if (i < prevH) wipe.classList.add('back');
+    prevH = i;
+    scrambleSlide(e.currentSlide);
+  });
+  deck.on('fragmentshown', (e) => e.fragment.querySelectorAll('.mono-tag, .card-code').forEach(scramble));
+
+  // Параллакс от курсора (--px/--py читает CSS)
+  let pr = 0;
+  window.addEventListener('pointermove', (e) => {
+    if (pr) return;
+    pr = requestAnimationFrame(() => {
+      root.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5) * 2);
+      root.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5) * 2);
+      pr = 0;
+    });
+  }, { passive: true });
+
+  // Волна от клика
+  document.addEventListener('pointerdown', (e) => {
+    if (reduceMotion) return;
+    const r = document.createElement('div');
+    r.className = 'fx-ripple';
+    r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    document.body.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  });
+}
+initFX2();

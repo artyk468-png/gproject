@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#060913">
     <meta name="description" content="Концепция информационной безопасности: CIA, угрозы, риски, Defense in Depth, Zero Trust, стандарты и реагирование на инциденты.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🛡️%3C/text%3E%3C/svg%3E">
     <title>Концепция информационной безопасности</title>
 </head>
 <body>
@@ -44,22 +45,23 @@
                 </div>
                 <div class="agenda">
                     <a class="agenda-item" href="#/2"><span class="sum-idx">01</span><span>ФУНДАМЕНТ</span></a>
-                    <a class="agenda-item" href="#/3"><span class="sum-idx">02</span><span>БАЗОВАЯ МОДЕЛЬ</span></a>
-                    <a class="agenda-item" href="#/4"><span class="sum-idx">03</span><span>АНАЛИЗ УГРОЗ</span></a>
-                    <a class="agenda-item" href="#/5"><span class="sum-idx">04</span><span>ПРАКТИКА</span></a>
-                    <a class="agenda-item" href="#/6"><span class="sum-idx">05</span><span>ДОСТУП И АУТЕНТИФИКАЦИЯ</span></a>
-                    <a class="agenda-item" href="#/7"><span class="sum-idx">06</span><span>КРИПТОГРАФИЯ</span></a>
-                    <a class="agenda-item" href="#/8"><span class="sum-idx">07</span><span>УПРАВЛЕНИЕ РИСКАМИ</span></a>
-                    <a class="agenda-item" href="#/9"><span class="sum-idx">08</span><span>ПРАКТИКУМ</span></a>
-                    <a class="agenda-item" href="#/10"><span class="sum-idx">09</span><span>АРХИТЕКТУРА ЗАЩИТЫ</span></a>
-                    <a class="agenda-item" href="#/11"><span class="sum-idx">10</span><span>СОВРЕМЕННАЯ ПАРАДИГМА</span></a>
-                    <a class="agenda-item" href="#/12"><span class="sum-idx">11</span><span>ИНЖЕНЕРНЫЕ ПРИНЦИПЫ</span></a>
-                    <a class="agenda-item" href="#/13"><span class="sum-idx">12</span><span>СТАНДАРТЫ И ПРАВО</span></a>
-                    <a class="agenda-item" href="#/14"><span class="sum-idx">13</span><span>ОПЕРАЦИОННАЯ ИБ (SOC)</span></a>
-                    <a class="agenda-item" href="#/15"><span class="sum-idx">14</span><span>КИБЕРГИГИЕНА</span></a>
+                    <a class="agenda-item" href="#/3"><span class="sum-idx">02</span><span>МОДЕЛЬ CIA</span></a>
+                    <a class="agenda-item" href="#/4"><span class="sum-idx">03</span><span>УГРОЗЫ</span></a>
+                    <a class="agenda-item" href="#/5"><span class="sum-idx">04</span><span>КЕЙСЫ</span></a>
+                    <a class="agenda-item" href="#/6"><span class="sum-idx">05</span><span>ДОСТУП</span></a>
+                    <a class="agenda-item" href="#/7"><span class="sum-idx">06</span><span>КРИПТО</span></a>
+                    <a class="agenda-item" href="#/8"><span class="sum-idx">07</span><span>РИСКИ</span></a>
+                    <a class="agenda-item" href="#/9"><span class="sum-idx">08</span><span>КАЛЬКУЛЯТОР</span></a>
+                    <a class="agenda-item" href="#/10"><span class="sum-idx">09</span><span>DEFENSE</span></a>
+                    <a class="agenda-item" href="#/11"><span class="sum-idx">10</span><span>ZERO TRUST</span></a>
+                    <a class="agenda-item" href="#/12"><span class="sum-idx">11</span><span>ПРИНЦИПЫ</span></a>
+                    <a class="agenda-item" href="#/13"><span class="sum-idx">12</span><span>СТАНДАРТЫ</span></a>
+                    <a class="agenda-item" href="#/14"><span class="sum-idx">13</span><span>SOC / IR</span></a>
+                    <a class="agenda-item" href="#/15"><span class="sum-idx">14</span><span>ГИГИЕНА</span></a>
                     <a class="agenda-item" href="#/16"><span class="sum-idx">15</span><span>ВЫВОДЫ</span></a>
                     <a class="agenda-item" href="#/17"><span class="sum-idx">16</span><span>КВИЗ</span></a>
                     <a class="agenda-item" href="#/18"><span class="sum-idx">17</span><span>ИСТОЧНИКИ</span></a>
+                    <a class="agenda-item" href="#/19"><span class="sum-idx">18</span><span>ВОПРОСЫ</span></a>
                 </div>
                 <aside class="notes">Краткий план. Пункты кликабельны — можно вернуться к любому разделу при ответе на вопросы.</aside>
             </section>
@@ -105,8 +107,8 @@
             <!-- 03. ТРИАДА CIA -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">02 / БАЗОВАЯ МОДЕЛЬ</span>
-                    <h2>Триада CIA + Расширение</h2>
+                    <span class="section-num">02 / МОДЕЛЬ CIA</span>
+                    <h2>Триада CIA и её расширение</h2>
                     <p class="lead">Три базовых свойства информации, ради сохранения которых строятся все механизмы защиты.</p>
                 </div>
                 <div class="grid-3">
@@ -122,7 +124,7 @@
                         <h3>Integrity</h3>
                         <div class="ru-sub">Целостность</div>
                         <p>Неизменность и достоверность данных (SHA-256, ЭЦП, контроль версий).</p>
-                        <div class="attack-pill">Угроза: подмена данных, шифровальщики</div>
+                        <div class="attack-pill">Угроза: подмена данных, вредоносные правки</div>
                     </article>
                     <article class="glass-card accent-cyan fragment">
                         <div class="cia-letter">A</div>
@@ -143,7 +145,7 @@
             <!-- 04. ЛАНДШАФТ УГРОЗ -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">03 / АНАЛИЗ УГРОЗ</span>
+                    <span class="section-num">03 / УГРОЗЫ</span>
                     <h2>Источники и векторы атак</h2>
                 </div>
                 <div class="grid-2">
@@ -188,7 +190,7 @@
             <!-- 04b. НА ПРАКТИКЕ -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">04 / ПРАКТИКА</span>
+                    <span class="section-num">04 / КЕЙСЫ</span>
                     <h2>Три инцидента — три свойства CIA</h2>
                     <p class="lead">Реальные атаки показывают, какое именно свойство информации нарушается.</p>
                 </div>
@@ -220,7 +222,7 @@
             <!-- 04c. ДОСТУП -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">05 / ДОСТУП И АУТЕНТИФИКАЦИЯ</span>
+                    <span class="section-num">05 / ДОСТУП</span>
                     <h2>Модель AAA: кто ты, что можно, что сделал</h2>
                 </div>
                 <div class="grid-3">
@@ -249,7 +251,7 @@
             <!-- 04d. КРИПТОГРАФИЯ -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">06 / КРИПТОГРАФИЯ</span>
+                    <span class="section-num">06 / КРИПТО</span>
                     <h2>Три кита криптографии</h2>
                 </div>
                 <div class="grid-3">
@@ -278,7 +280,7 @@
             <!-- 05. УПРАВЛЕНИЕ РИСКАМИ -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">07 / УПРАВЛЕНИЕ РИСКАМИ</span>
+                    <span class="section-num">07 / РИСКИ</span>
                     <h2>Формула и стратегии обработки рисков</h2>
                 </div>
                 <div class="risk-chain">
@@ -326,7 +328,7 @@
             <!-- 05b. КАЛЬКУЛЯТОР -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">08 / ПРАКТИКУМ</span>
+                    <span class="section-num">08 / КАЛЬКУЛЯТОР</span>
                     <h2>Посчитай риск сам</h2>
                     <p class="lead">Риск = вероятность × ущерб. Двигай ползунки или выбери сценарий.</p>
                 </div>
@@ -357,7 +359,7 @@
             <!-- 06. ЭШЕЛОНИРОВАННАЯ ОБОРОНА -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">09 / АРХИТЕКТУРА ЗАЩИТЫ</span>
+                    <span class="section-num">09 / DEFENSE</span>
                     <h2>Defense in Depth (Эшелонированная оборона)</h2>
                     <p class="lead">Несколько независимых рубежей: взлом одного уровня не открывает доступ ко всей системе.</p>
                 </div>
@@ -391,7 +393,7 @@
             <!-- 07. ZERO TRUST -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">10 / СОВРЕМЕННАЯ ПАРАДИГМА</span>
+                    <span class="section-num">10 / ZERO TRUST</span>
                     <h2>Zero Trust (Модель нулевого доверия)</h2>
                     <p class="lead">«Никому не доверяй, всегда проверяй» — внутри корпоративной сети больше нет безопасной зоны по умолчанию.</p>
                 </div>
@@ -420,7 +422,7 @@
             <!-- 08. ИНЖЕНЕРНЫЕ ПРИНЦИПЫ -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">11 / ИНЖЕНЕРНЫЕ ПРИНЦИПЫ</span>
+                    <span class="section-num">11 / ПРИНЦИПЫ</span>
                     <h2>Принципы проектирования защищённых систем</h2>
                 </div>
                 <div class="grid-2">
@@ -442,14 +444,14 @@
                     </article>
                 </div>
                 <aside class="notes">
-                    Классические принципы Зальцера и Шрёдера — база для системного администрирования и безопасной разработки (DevSecOps).
+                    Опираются на классические принципы Зальцера и Шрёдера и практики безопасной разработки (DevSecOps).
                 </aside>
             </section>
 
             <!-- 09. СТАНДАРТЫ И РЕГУЛЯТОРИКА -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">12 / СТАНДАРТЫ И ПРАВО</span>
+                    <span class="section-num">12 / СТАНДАРТЫ</span>
                     <h2>Нормативная и методологическая база</h2>
                 </div>
                 <div class="grid-3">
@@ -466,7 +468,7 @@
                     <article class="glass-card accent-cyan">
                         <span class="mono-tag">ЗАКОНОДАТЕЛЬСТВО</span>
                         <h3>Право и комплаенс</h3>
-                        <p>Защита персональных данных, критической инфраструктуры (КИИ) и отраслевые требования (PCI DSS).</p>
+                        <p>Защита персональных данных, критической инфраструктуры (КИИ) и отраслевые требования (PCI DSS). Примеры: GDPR; в КР — закон «Об информации персонального характера».</p>
                     </article>
                 </div>
                 <aside class="notes">
@@ -477,7 +479,7 @@
             <!-- 10. РЕАГИРОВАНИЕ НА ИНЦИДЕНТЫ -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">13 / ОПЕРАЦИОННАЯ ИБ (SOC)</span>
+                    <span class="section-num">13 / SOC / IR</span>
                     <h2>Жизненный цикл реагирования на инциденты</h2>
                 </div>
                 <div class="ir-timeline">
@@ -503,7 +505,7 @@
                     </div>
                     <div class="ir-step fragment">
                         <div class="ir-num">05</div>
-                        <h4>Post-Mortem</h4>
+                        <h4>Разбор (Post-Mortem)</h4>
                         <p>Разбор причин инцидента и усиление правил защиты.</p>
                     </div>
                 </div>
@@ -515,19 +517,19 @@
             <!-- 10b. КИБЕРГИГИЕНА -->
             <section>
                 <div class="slide-header">
-                    <span class="section-num">14 / КИБЕРГИГИЕНА</span>
+                    <span class="section-num">14 / ГИГИЕНА</span>
                     <h2>Что можно сделать уже сегодня</h2>
                 </div>
                 <div class="grid-4">
                     <article class="glass-card accent-blue fragment">
                         <span class="mono-tag">01 · ДОСТУП</span>
                         <h3>Пароли и MFA</h3>
-                        <p>Менеджер паролей, уникальный пароль на каждый сервис, двухфакторка везде, где можно.</p>
+                        <p>Менеджер паролей, уникальный пароль на каждый сервис, двухфакторная аутентификация везде, где можно.</p>
                     </article>
                     <article class="glass-card accent-purple fragment">
                         <span class="mono-tag">02 · ПАТЧИ</span>
                         <h3>Обновления</h3>
-                        <p>Автообновление ОС, браузера и приложений: так закрывают уязвимости вроде WannaCry.</p>
+                        <p>Автообновление ОС, браузера и приложений: патч закрывал уязвимость, через которую шёл WannaCry.</p>
                     </article>
                     <article class="glass-card accent-cyan fragment">
                         <span class="mono-tag">03 · ФИШИНГ</span>
@@ -566,6 +568,12 @@
                         <span class="sum-idx">03</span>
                         <div>
                             <strong>Глубина и нулевое доверие:</strong> эшелонированная оборона и постоянная верификация минимизируют ущерб от атак.
+                        </div>
+                    </div>
+                    <div class="summary-item fragment">
+                        <span class="sum-idx">04</span>
+                        <div>
+                            <strong>Человеческий фактор:</strong> обучение и кибергигиена закрывают самые частые векторы — фишинг и слабые пароли.
                         </div>
                     </div>
                 </div>

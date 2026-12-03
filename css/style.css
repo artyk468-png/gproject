@@ -835,3 +835,131 @@
 
 .timer-chip { position: fixed; top: 16px; left: 18px; z-index: 30; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.82); color: var(--text-secondary); }
 .timer-chip.is-hidden { display: none; }
+
+
+/* =========================================================
+   v4: финальная полировка — «киберпанк»-план в одну строку
+   ========================================================= */
+@keyframes blink { 50% { opacity: 0; } }
+
+.agenda { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; max-width: 980px; }
+.reveal a.agenda-item, .reveal a.agenda-item:hover {
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 11px 18px 11px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0;
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  border-left: 3px solid var(--cyan);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.08), rgba(15, 23, 42, 0.9) 60%);
+  transform: none;
+  box-shadow: none;
+}
+.reveal a.agenda-item:hover {
+  color: var(--text-primary);
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.3), rgba(15, 23, 42, 0.92) 75%);
+  border-color: var(--cyan);
+}
+.agenda-item .sum-idx { font-size: 0.8rem; color: #60a5fa; flex-shrink: 0; }
+.agenda-item .sum-idx::before { content: '['; opacity: 0.55; }
+.agenda-item .sum-idx::after { content: ']'; opacity: 0.55; }
+.agenda-item span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.agenda-item:hover span:last-child::after { content: '_'; color: var(--cyan); animation: blink 0.9s steps(1) infinite; }
+
+
+/* =========================================================
+   v5: живой фон, HUD, переходы и детали
+   ========================================================= */
+@property --hue { syntax: '<number>'; inherits: true; initial-value: 210; }
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+html { --hue: 210; transition: --hue 1.4s ease; }
+
+@keyframes scanBeam { from { transform: translateY(-160px); } to { transform: translateY(100vh); } }
+@keyframes glitch {
+  0%   { text-shadow: 2px 0 #ec4899, -2px 0 #06b6d4; transform: translateX(-3px) skewX(-5deg); }
+  33%  { text-shadow: -3px 0 #ec4899, 3px 0 #06b6d4; transform: translateX(3px); }
+  66%  { text-shadow: 2px 0 #06b6d4, -2px 0 #ec4899; transform: translateX(-1px) skewX(3deg); }
+  100% { text-shadow: none; transform: none; }
+}
+@keyframes sweep { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes spinAng { to { --ang: 360deg; } }
+@keyframes wipe { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateX(100vw); opacity: 0; } }
+@keyframes wipeBack { 0% { transform: translateX(100vw); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
+@keyframes ripple { to { transform: scale(9); opacity: 0; } }
+@keyframes hudIn { from { opacity: 0; } }
+
+/* Аврора меняет оттенок от слайда к слайду и слегка следует за курсором */
+.reveal-viewport::after {
+  background:
+    radial-gradient(35% 40% at 20% 30%, hsl(var(--hue) 90% 60% / 0.17), transparent 70%),
+    radial-gradient(30% 35% at 80% 70%, hsl(calc(var(--hue) + 70) 85% 62% / 0.15), transparent 70%),
+    radial-gradient(28% 30% at 60% 20%, hsl(calc(var(--hue) - 30) 90% 55% / 0.13), transparent 70%);
+  translate: calc(var(--px, 0) * -26px) calc(var(--py, 0) * -16px);
+  transition: translate 0.6s ease-out;
+}
+
+/* Виньетка, едва заметные сканлайны и бегущий луч */
+html::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 20; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(2, 4, 12, 0.6) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+}
+html::after {
+  content: '';
+  position: fixed; left: 0; right: 0; top: 0; height: 140px; z-index: 20; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.05), transparent);
+  animation: scanBeam 9s linear infinite;
+}
+#fx-top { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 24; }
+
+/* HUD */
+.fx-hud i { position: fixed; width: 22px; height: 22px; pointer-events: none; z-index: 19; border: 2px solid rgba(6, 182, 212, 0.5); animation: hudIn 0.8s ease-out 0.3s backwards; }
+.fx-hud i:nth-child(1) { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.fx-hud i:nth-child(2) { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+.fx-hud i:nth-child(3) { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+.fx-hud i:nth-child(4) { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+.hud-status { position: fixed; left: 20px; bottom: 16px; z-index: 19; pointer-events: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.14em; color: #475569; }
+.hud-status em { font-style: normal; }
+.hud-status b { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: blink 1.6s steps(1) infinite; }
+
+/* Волна при смене слайда и клик-ripple */
+.fx-wipe { position: fixed; top: 0; bottom: 0; left: 0; width: 2px; z-index: 25; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent, var(--cyan), transparent); box-shadow: 0 0 26px 7px rgba(6, 182, 212, 0.45); }
+.fx-wipe.go { animation: wipe 0.7s ease-out; }
+.fx-wipe.go.back { animation-name: wipeBack; }
+.fx-ripple { position: fixed; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--cyan); pointer-events: none; z-index: 26; animation: ripple 0.6s ease-out forwards; }
+
+/* Глитч заголовков при появлении слайда */
+.reveal .slides section.present .slide-header h2 { animation: glitch 0.5s steps(2, end) 0.55s 1 forwards; }
+
+/* Блик по карточкам при появлении */
+:is(.glass-card, .ir-step, .summary-item, .pyramid-layer).fragment.visible::after,
+.reveal .slides section.present .glass-card:not(.fragment)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.11) 50%, transparent 58%);
+  background-size: 250% 100%; background-repeat: no-repeat;
+  animation: sweep 1s ease-out 0.1s 1 both;
+}
+
+/* Неоновая бегущая рамка у формулы и баннеров */
+.formula-bar, .bottom-banner { position: relative; }
+.formula-bar::before, .bottom-banner::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 62%, var(--cyan) 82%, var(--purple) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: spinAng 4.5s linear infinite;
+}
+
+/* Параллакс титульного и финального слайдов */
+.reveal .slides section.slide-hero h1 { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px); transition: translate 0.25s ease-out; }
+.reveal .slides section.slide-hero .hero-glow { translate: calc(var(--px, 0) * -40px) calc(var(--py, 0) * -24px); transition: translate 0.4s ease-out; }
