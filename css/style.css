@@ -140,9 +140,11 @@
 
 /* Шапка слайдов */
 .slide-header {
+  width: 100%;
   max-width: 960px;
   margin: 0 auto 22px auto;
-  text-align: center;
+  text-align: center !important;
+  box-sizing: border-box;
 }
 
 .section-num {
@@ -155,12 +157,19 @@
   margin-bottom: 8px;
 }
 
+.reveal .slide-header .lead,
 .lead {
+  display: block !important;
+  width: 100%;
   max-width: 840px;
-  margin: 0 auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
   text-align: center !important;
   font-size: 1.04rem !important;
   color: #cbd5e1 !important;
+  box-sizing: border-box;
 }
 
 /* Титульный и финальный слайды — строго по центру */
@@ -211,12 +220,19 @@
   animation: gradientShift 7s ease infinite;
 }
 
+.reveal .slide-hero .hero-desc,
 .hero-desc {
+  display: block !important;
+  width: 100%;
   max-width: 720px;
-  margin: 18px auto 28px auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: 18px !important;
+  margin-bottom: 28px !important;
   text-align: center !important;
   font-size: 1.12rem !important;
   color: #cbd5e1 !important;
+  box-sizing: border-box;
 }
 
 .chip-row {
