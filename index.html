@@ -3,17 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#060913">
-    <meta name="description" content="Концепция информационной безопасности: CIA, угрозы, риски, Defense in Depth, Zero Trust, стандарты и реагирование на инциденты.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🛡️%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#0c0d10">
+    <meta name="description" content="Концепция информационной безопасности: CIA, угрозы, кейсы, AAA, криптография, риски, Defense in Depth, Zero Trust, принципы, стандарты, SOC/IR, кибергигиена, выводы, квиз и источники.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
     <title>Концепция информационной безопасности</title>
 </head>
 <body>
+    <noscript>
+        <p style="color:#f8fafc;background:#0c0d10;padding:2rem;margin:0;font-family:system-ui,sans-serif">
+            Для работы презентации, навигации и интерактивных модулей включите JavaScript.
+        </p>
+    </noscript>
+
     <div class="reveal">
         <div class="slides">
 
             <!-- 01. ТИТУЛЬНЫЙ -->
-            <section class="slide-hero">
+            <section id="title" class="slide-hero">
                 <div class="hero-glow"></div>
                 <div class="eyebrow-pill">ИНФОРМАЦИОННАЯ БЕЗОПАСНОСТЬ · 2026</div>
                 <h1>
@@ -36,42 +42,44 @@
                 </aside>
             </section>
 
-            <!-- 01b. ПЛАН -->
-            <section>
+            <!-- 02. ПЛАН -->
+            <section id="agenda">
                 <div class="slide-header">
                     <span class="section-num">ПЛАН</span>
                     <h2>О чём поговорим</h2>
-                    <p class="lead">Нажми на пункт, чтобы сразу перейти к нужному слайду.</p>
+                    <p class="lead">Нажми на пункт, чтобы перейти к нужному блоку, или листай последовательно.</p>
                 </div>
                 <div class="agenda">
-                    <a class="agenda-item" href="#/2"><span class="sum-idx">01</span><span>ФУНДАМЕНТ</span></a>
-                    <a class="agenda-item" href="#/3"><span class="sum-idx">02</span><span>МОДЕЛЬ CIA</span></a>
-                    <a class="agenda-item" href="#/4"><span class="sum-idx">03</span><span>УГРОЗЫ</span></a>
-                    <a class="agenda-item" href="#/5"><span class="sum-idx">04</span><span>КЕЙСЫ</span></a>
-                    <a class="agenda-item" href="#/6"><span class="sum-idx">05</span><span>ДОСТУП</span></a>
-                    <a class="agenda-item" href="#/7"><span class="sum-idx">06</span><span>КРИПТО</span></a>
-                    <a class="agenda-item" href="#/8"><span class="sum-idx">07</span><span>РИСКИ</span></a>
-                    <a class="agenda-item" href="#/9"><span class="sum-idx">08</span><span>КАЛЬКУЛЯТОР</span></a>
-                    <a class="agenda-item" href="#/10"><span class="sum-idx">09</span><span>DEFENSE</span></a>
-                    <a class="agenda-item" href="#/11"><span class="sum-idx">10</span><span>ZERO TRUST</span></a>
-                    <a class="agenda-item" href="#/12"><span class="sum-idx">11</span><span>ПРИНЦИПЫ</span></a>
-                    <a class="agenda-item" href="#/13"><span class="sum-idx">12</span><span>СТАНДАРТЫ</span></a>
-                    <a class="agenda-item" href="#/14"><span class="sum-idx">13</span><span>SOC / IR</span></a>
-                    <a class="agenda-item" href="#/15"><span class="sum-idx">14</span><span>ГИГИЕНА</span></a>
-                    <a class="agenda-item" href="#/16"><span class="sum-idx">15</span><span>ВЫВОДЫ</span></a>
-                    <a class="agenda-item" href="#/17"><span class="sum-idx">16</span><span>КВИЗ</span></a>
-                    <a class="agenda-item" href="#/18"><span class="sum-idx">17</span><span>ИСТОЧНИКИ</span></a>
-                    <a class="agenda-item" href="#/19"><span class="sum-idx">18</span><span>ВОПРОСЫ</span></a>
+                    <a class="agenda-item" href="#/foundation"><span class="sum-idx">01</span><span>ФУНДАМЕНТ</span></a>
+                    <a class="agenda-item" href="#/cia"><span class="sum-idx">02</span><span>МОДЕЛЬ CIA</span></a>
+                    <a class="agenda-item" href="#/threats"><span class="sum-idx">03</span><span>УГРОЗЫ</span></a>
+                    <a class="agenda-item" href="#/cases"><span class="sum-idx">04</span><span>КЕЙСЫ</span></a>
+                    <a class="agenda-item" href="#/aaa"><span class="sum-idx">05</span><span>ДОСТУП</span></a>
+                    <a class="agenda-item" href="#/crypto"><span class="sum-idx">06</span><span>КРИПТО</span></a>
+                    <a class="agenda-item" href="#/risks"><span class="sum-idx">07</span><span>РИСКИ</span></a>
+                    <a class="agenda-item" href="#/calc"><span class="sum-idx">08</span><span>КАЛЬКУЛЯТОР</span></a>
+                    <a class="agenda-item" href="#/defense"><span class="sum-idx">09</span><span>DEFENSE</span></a>
+                    <a class="agenda-item" href="#/zerotrust"><span class="sum-idx">10</span><span>ZERO TRUST</span></a>
+                    <a class="agenda-item" href="#/principles"><span class="sum-idx">11</span><span>ПРИНЦИПЫ</span></a>
+                    <a class="agenda-item" href="#/standards"><span class="sum-idx">12</span><span>СТАНДАРТЫ</span></a>
+                    <a class="agenda-item" href="#/ir"><span class="sum-idx">13</span><span>SOC / IR</span></a>
+                    <a class="agenda-item" href="#/hygiene"><span class="sum-idx">14</span><span>ГИГИЕНА</span></a>
+                    <a class="agenda-item" href="#/summary"><span class="sum-idx">15</span><span>ВЫВОДЫ</span></a>
+                    <a class="agenda-item" href="#/quiz"><span class="sum-idx">16</span><span>КВИЗ</span></a>
+                    <a class="agenda-item" href="#/sources"><span class="sum-idx">17</span><span>ИСТОЧНИКИ</span></a>
+                    <a class="agenda-item" href="#/finish"><span class="sum-idx">18</span><span>ВОПРОСЫ</span></a>
                 </div>
-                <aside class="notes">Краткий план. Пункты кликабельны — можно вернуться к любому разделу при ответе на вопросы.</aside>
+                <aside class="notes">
+                    Краткий маршрут выступления: от базовых определений и модели CIA к угрозам, защите данных, рискам, архитектуре, реагированию на инциденты и проверке знаний.
+                </aside>
             </section>
 
-            <!-- 02. СУЩНОСТЬ ИБ -->
-            <section>
+            <!-- 03. СУЩНОСТЬ ИБ -->
+            <section id="foundation">
                 <div class="slide-header">
                     <span class="section-num">01 / ФУНДАМЕНТ</span>
                     <h2>Что такое информационная безопасность?</h2>
-                    <p class="lead">Состояние защищённости информации и инфраструктуры от случайных или преднамеренных воздействий.</p>
+                    <p class="lead">Состояние защищённости информации и инфраструктуры от случайных или преднамеренных воздействий на базе трёх опор.</p>
                 </div>
                 <div class="grid-3">
                     <article class="glass-card fragment fade-up">
@@ -80,7 +88,7 @@
                             <span class="card-code">PEOPLE</span>
                         </div>
                         <h3>Люди и культура</h3>
-                        <p>Обучение персонала, кибергигиена, противодействие социальной инженерии и чёткие роли.</p>
+                        <p>Обучение персонала, кибергигиена, противодействие социальной инженерии и чёткое распределение ответственности.</p>
                     </article>
                     <article class="glass-card fragment fade-up">
                         <div class="card-top">
@@ -88,7 +96,7 @@
                             <span class="card-code">PROCESSES</span>
                         </div>
                         <h3>Процессы и регламенты</h3>
-                        <p>Политики ИБ, регулярный аудит, управление доступом и сценарии реагирования на инциденты.</p>
+                        <p>Политики ИБ, регулярный аудит, управление доступом, контроль изменений и сценарии реагирования на инциденты.</p>
                     </article>
                     <article class="glass-card fragment fade-up">
                         <div class="card-top">
@@ -96,7 +104,7 @@
                             <span class="card-code">TECHNOLOGY</span>
                         </div>
                         <h3>Технологии защиты</h3>
-                        <p>Криптография, межсетевые экраны, системы мониторинга (SIEM/EDR) и резервирование.</p>
+                        <p>Криптография, межсетевые экраны, системы мониторинга и корреляции (SIEM/EDR) и резервное копирование.</p>
                     </article>
                 </div>
                 <aside class="notes">
@@ -104,33 +112,33 @@
                 </aside>
             </section>
 
-            <!-- 03. ТРИАДА CIA -->
-            <section>
+            <!-- 04. ТРИАДА CIA -->
+            <section id="cia">
                 <div class="slide-header">
                     <span class="section-num">02 / МОДЕЛЬ CIA</span>
                     <h2>Триада CIA и её расширение</h2>
-                    <p class="lead">Три базовых свойства информации, ради сохранения которых строятся все механизмы защиты.</p>
+                    <p class="lead">Три базовых свойства информации, ради сохранения которых выстраиваются все меры и средства защиты.</p>
                 </div>
                 <div class="grid-3">
-                    <article class="glass-card accent-blue fragment">
+                    <article class="glass-card accent-amber fragment">
                         <div class="cia-letter">C</div>
                         <h3>Confidentiality</h3>
                         <div class="ru-sub">Конфиденциальность</div>
-                        <p>Доступ только авторизованным пользователям (AES, TLS, RBAC).</p>
+                        <p>Доступ только авторизованным пользователям и процессам (AES, TLS, RBAC).</p>
                         <div class="attack-pill">Угроза: утечка БД, перехват трафика</div>
                     </article>
-                    <article class="glass-card accent-purple fragment">
+                    <article class="glass-card accent-coral fragment">
                         <div class="cia-letter">I</div>
                         <h3>Integrity</h3>
                         <div class="ru-sub">Целостность</div>
-                        <p>Неизменность и достоверность данных (SHA-256, ЭЦП, контроль версий).</p>
+                        <p>Неизменность и достоверность данных без несанкционированных правок (SHA-256, ЭЦП, контроль версий).</p>
                         <div class="attack-pill">Угроза: подмена данных, вредоносные правки</div>
                     </article>
-                    <article class="glass-card accent-cyan fragment">
+                    <article class="glass-card accent-gold fragment">
                         <div class="cia-letter">A</div>
                         <h3>Availability</h3>
                         <div class="ru-sub">Доступность</div>
-                        <p>Бесперебойная работа сервисов для легитимных лиц (Anti-DDoS, отказоустойчивость).</p>
+                        <p>Своевременная и бесперебойная работа сервисов для легитимных пользователей (Anti-DDoS, отказоустойчивость).</p>
                         <div class="attack-pill">Угроза: DDoS-атаки, сбои оборудования</div>
                     </article>
                 </div>
@@ -142,11 +150,12 @@
                 </aside>
             </section>
 
-            <!-- 04. ЛАНДШАФТ УГРОЗ -->
-            <section>
+            <!-- 05. ЛАНДШАФТ УГРОЗ -->
+            <section id="threats">
                 <div class="slide-header">
                     <span class="section-num">03 / УГРОЗЫ</span>
                     <h2>Источники и векторы атак</h2>
+                    <p class="lead">Чтобы защищать свойства CIA, нужно понимать, кто атакует, через какие векторы и где находятся слабые места.</p>
                 </div>
                 <div class="grid-2">
                     <article class="glass-card fragment">
@@ -170,7 +179,7 @@
                         <h3>Сетевые и облачные риски</h3>
                         <ul class="clean-list">
                             <li><strong>Перехват и подмена:</strong> атаки типа Man-in-the-Middle (MITM), DNS-спуфинг.</li>
-                            <li><strong>Ошибки конфигурации:</strong> открытые S3-бакеты, незакрытые порты и API.</li>
+                            <li><strong>Ошибки конфигурации:</strong> открытые облачные хранилища, незакрытые порты и API.</li>
                         </ul>
                     </article>
                     <article class="glass-card fragment">
@@ -187,27 +196,27 @@
                 </aside>
             </section>
 
-            <!-- 04b. НА ПРАКТИКЕ -->
-            <section>
+            <!-- 06. НА ПРАКТИКЕ -->
+            <section id="cases">
                 <div class="slide-header">
                     <span class="section-num">04 / КЕЙСЫ</span>
                     <h2>Три инцидента — три свойства CIA</h2>
-                    <p class="lead">Реальные атаки показывают, какое именно свойство информации нарушается.</p>
+                    <p class="lead">Реальные громкие инциденты наглядно показывают, как атака бьёт по конкретному свойству информации.</p>
                 </div>
                 <div class="grid-3">
-                    <article class="glass-card accent-blue fragment">
+                    <article class="glass-card accent-amber fragment">
                         <span class="mono-tag">2017 · EQUIFAX</span>
                         <h3>Утечка персональных данных</h3>
                         <p>Незакрытая вовремя уязвимость в Apache Struts открыла доступ к данным около <strong class="count">147</strong> млн человек.</p>
                         <div class="attack-pill">Удар по: Confidentiality</div>
                     </article>
-                    <article class="glass-card accent-cyan fragment">
+                    <article class="glass-card accent-gold fragment">
                         <span class="mono-tag">2017 · WANNACRY</span>
                         <h3>Шифровальщик-червь</h3>
-                        <p>Через уязвимость SMB (EternalBlue) заражено более <strong class="count">200</strong> тыс. компьютеров примерно в <strong class="count">150</strong> странах, включая больницы.</p>
+                        <p>Через уязвимость SMB заражено более <strong class="count">200</strong> тыс. компьютеров примерно в <strong class="count">150</strong> странах, включая больницы.</p>
                         <div class="attack-pill">Удар по: Availability</div>
                     </article>
-                    <article class="glass-card accent-purple fragment">
+                    <article class="glass-card accent-coral fragment">
                         <span class="mono-tag">2020 · SOLARWINDS</span>
                         <h3>Атака на цепочку поставок</h3>
                         <p>Вредоносный код встроили в обновление Orion: заражённую версию получили около <strong class="count">18</strong> тыс. организаций.</p>
@@ -219,53 +228,57 @@
                 </aside>
             </section>
 
-            <!-- 04c. ДОСТУП -->
-            <section>
+            <!-- 07. ДОСТУП -->
+            <section id="aaa">
                 <div class="slide-header">
                     <span class="section-num">05 / ДОСТУП</span>
                     <h2>Модель AAA: кто ты, что можно, что сделал</h2>
+                    <p class="lead">Базовый механизм контроля доступа к ресурсам и фиксации действий в системе.</p>
                 </div>
                 <div class="grid-3">
-                    <article class="glass-card accent-blue fragment">
+                    <article class="glass-card accent-amber fragment">
                         <span class="mono-tag">AUTHENTICATION</span>
                         <h3>Кто ты?</h3>
                         <p>Подтверждение личности: пароль или парольная фраза, passkey, биометрия, аппаратный ключ.</p>
                     </article>
-                    <article class="glass-card accent-purple fragment">
+                    <article class="glass-card accent-coral fragment">
                         <span class="mono-tag">AUTHORIZATION</span>
                         <h3>Что тебе можно?</h3>
                         <p>Права по ролям (RBAC) или атрибутам (ABAC) по принципу минимальных привилегий.</p>
                     </article>
-                    <article class="glass-card accent-cyan fragment">
+                    <article class="glass-card accent-gold fragment">
                         <span class="mono-tag">ACCOUNTING</span>
                         <h3>Что ты сделал?</h3>
-                        <p>Журналы действий, аудит и корреляция событий в SIEM — основа неотказуемости.</p>
+                        <p>Журналы действий, аудит и корреляция событий в SIEM — основа подотчётности и неотказуемости.</p>
                     </article>
                 </div>
                 <div class="bottom-banner fragment">
                     <strong>MFA</strong> сочетает факторы: <strong>знаю</strong> (пароль) + <strong>имею</strong> (токен, passkey) + <strong>являюсь</strong> (биометрия). Для паролей длина важнее «хитрой» сложности.
                 </div>
-                <aside class="notes">AAA закрывает расширение триады: аутентичность и неотказуемость. Рекомендации по паролям — NIST SP 800-63B.</aside>
+                <aside class="notes">
+                    AAA закрывает расширение триады: аутентичность и неотказуемость. Рекомендации по паролям — NIST SP 800-63B.
+                </aside>
             </section>
 
-            <!-- 04d. КРИПТОГРАФИЯ -->
-            <section>
+            <!-- 08. КРИПТОГРАФИЯ -->
+            <section id="crypto">
                 <div class="slide-header">
                     <span class="section-num">06 / КРИПТО</span>
                     <h2>Три кита криптографии</h2>
+                    <p class="lead">Криптографические примитивы защищают данные при хранении, передаче и проверке подлинности.</p>
                 </div>
                 <div class="grid-3">
-                    <article class="glass-card accent-blue fragment">
+                    <article class="glass-card accent-amber fragment">
                         <span class="mono-tag">СИММЕТРИЧНАЯ</span>
                         <h3>Один ключ (AES)</h3>
-                        <p>Быстро шифрует большие объёмы данных. Сложность — безопасно передать ключ.</p>
+                        <p>Быстро шифрует большие объёмы данных. Главная задача — безопасно доставить ключ обеим сторонам.</p>
                     </article>
-                    <article class="glass-card accent-purple fragment">
+                    <article class="glass-card accent-coral fragment">
                         <span class="mono-tag">АСИММЕТРИЧНАЯ</span>
                         <h3>Пара ключей (RSA, ECC)</h3>
-                        <p>Открытый ключ шифрует, закрытый расшифровывает. Основа обмена ключами и ЭЦП.</p>
+                        <p>Открытый ключ шифрует или проверяет подпись, закрытый — расшифровывает или подписывает.</p>
                     </article>
-                    <article class="glass-card accent-cyan fragment">
+                    <article class="glass-card accent-gold fragment">
                         <span class="mono-tag">ХЕШ-ФУНКЦИИ</span>
                         <h3>Отпечаток (SHA-256)</h3>
                         <p>Необратимы. Контроль целостности; пароли хранят в виде хешей с солью (bcrypt, Argon2).</p>
@@ -274,14 +287,17 @@
                 <div class="bottom-banner fragment">
                     <strong>TLS</strong> объединяет всё: асимметрия — для обмена ключом, симметрия — для трафика, подписи и хеши — для подлинности и целостности.
                 </div>
-                <aside class="notes">Показать на примере HTTPS: замок в браузере = связка трёх механизмов.</aside>
+                <aside class="notes">
+                    Показать на примере HTTPS: защищённое соединение в браузере опирается на связку асимметричного шифрования, симметричного канала, подписей и хешей.
+                </aside>
             </section>
 
-            <!-- 05. УПРАВЛЕНИЕ РИСКАМИ -->
-            <section>
+            <!-- 09. УПРАВЛЕНИЕ РИСКАМИ -->
+            <section id="risks">
                 <div class="slide-header">
                     <span class="section-num">07 / РИСКИ</span>
                     <h2>Формула и стратегии обработки рисков</h2>
+                    <p class="lead">Риск возникает там, где угроза способна использовать уязвимость актива и нанести ущерб.</p>
                 </div>
                 <div class="risk-chain">
                     <div class="chain-node">
@@ -303,19 +319,19 @@
                     <span>RISK</span> = <strong>PROBABILITY</strong> (Вероятность) × <strong>IMPACT</strong> (Ущерб)
                 </div>
                 <div class="grid-4 fragment">
-                    <div class="mini-card accent-blue">
+                    <div class="mini-card accent-amber">
                         <h4>Снижение</h4>
                         <p>Внедрение технических и организационных мер защиты.</p>
                     </div>
-                    <div class="mini-card accent-purple">
+                    <div class="mini-card accent-coral">
                         <h4>Передача</h4>
                         <p>Киберстрахование или передача защиты на аутсорс (MSSP).</p>
                     </div>
-                    <div class="mini-card accent-cyan">
+                    <div class="mini-card accent-gold">
                         <h4>Избежание</h4>
                         <p>Отказ от процесса или технологии с критическим риском.</p>
                     </div>
-                    <div class="mini-card accent-pink">
+                    <div class="mini-card accent-rose">
                         <h4>Принятие</h4>
                         <p>Осознанное согласие, если защита дороже возможного ущерба.</p>
                     </div>
@@ -325,12 +341,12 @@
                 </aside>
             </section>
 
-            <!-- 05b. КАЛЬКУЛЯТОР -->
-            <section>
+            <!-- 10. КАЛЬКУЛЯТОР -->
+            <section id="calc">
                 <div class="slide-header">
                     <span class="section-num">08 / КАЛЬКУЛЯТОР</span>
                     <h2>Посчитай риск сам</h2>
-                    <p class="lead">Риск = вероятность × ущерб. Двигай ползунки или выбери сценарий.</p>
+                    <p class="lead">Риск = вероятность × ущерб. Двигай ползунки или выбери готовый сценарий.</p>
                 </div>
                 <div class="calc" data-prevent-swipe>
                     <div class="glass-card calc-controls">
@@ -353,36 +369,38 @@
                         <p id="r-strat"></p>
                     </div>
                 </div>
-                <aside class="notes">Интерактив: показать, как один и тот же уровень риска требует разных стратегий — принятие, снижение, передача, избежание.</aside>
+                <aside class="notes">
+                    Интерактив: показать, как один и тот же уровень риска требует разных стратегий — принятие, снижение, передача, избежание.
+                </aside>
             </section>
 
-            <!-- 06. ЭШЕЛОНИРОВАННАЯ ОБОРОНА -->
-            <section>
+            <!-- 11. ЭШЕЛОНИРОВАННАЯ ОБОРОНА -->
+            <section id="defense">
                 <div class="slide-header">
                     <span class="section-num">09 / DEFENSE</span>
                     <h2>Defense in Depth (Эшелонированная оборона)</h2>
-                    <p class="lead">Несколько независимых рубежей: взлом одного уровня не открывает доступ ко всей системе.</p>
+                    <p class="lead">Когда риск нельзя убрать одной мерой, строят несколько независимых рубежей защиты от периметра до данных.</p>
                 </div>
                 <div class="pyramid-stack">
-                    <div class="pyramid-layer fragment" style="--layer-w: 62%;">
-                        <span class="layer-id">05 · ДАННЫЕ</span>
-                        <span class="layer-desc">Шифрование (at-rest / in-transit), DLP, токенизация</span>
+                    <div class="pyramid-layer fragment">
+                        <span class="layer-id">01 · ПЕРИМЕТР И ПОЛИТИКИ</span>
+                        <span class="layer-desc">Физический доступ (СКУД), регламенты, обучение сотрудников</span>
                     </div>
-                    <div class="pyramid-layer fragment" style="--layer-w: 71.5%;">
-                        <span class="layer-id">04 · ПРИЛОЖЕНИЯ</span>
-                        <span class="layer-desc">DevSecOps, SAST/DAST, WAF, строгая валидация ввода</span>
-                    </div>
-                    <div class="pyramid-layer fragment" style="--layer-w: 81%;">
-                        <span class="layer-id">03 · ХОСТЫ И ОС</span>
-                        <span class="layer-desc">Hardening, своевременные патчи, EDR/XDR, контроль прав</span>
-                    </div>
-                    <div class="pyramid-layer fragment" style="--layer-w: 90.5%;">
+                    <div class="pyramid-layer fragment">
                         <span class="layer-id">02 · СЕТЬ</span>
                         <span class="layer-desc">Сегментация (VLAN), NGFW, IDS/IPS, защищённые VPN</span>
                     </div>
-                    <div class="pyramid-layer fragment" style="--layer-w: 100%;">
-                        <span class="layer-id">01 · ПЕРИМЕТР И ПОЛИТИКИ</span>
-                        <span class="layer-desc">Физический доступ (СКУД), регламенты, обучение сотрудников</span>
+                    <div class="pyramid-layer fragment">
+                        <span class="layer-id">03 · ХОСТЫ И ОС</span>
+                        <span class="layer-desc">Hardening, своевременные патчи, EDR/XDR, контроль прав</span>
+                    </div>
+                    <div class="pyramid-layer fragment">
+                        <span class="layer-id">04 · ПРИЛОЖЕНИЯ</span>
+                        <span class="layer-desc">DevSecOps, SAST/DAST, WAF, строгая валидация ввода</span>
+                    </div>
+                    <div class="pyramid-layer fragment">
+                        <span class="layer-id">05 · ДАННЫЕ</span>
+                        <span class="layer-desc">Шифрование (at-rest / in-transit), DLP, токенизация</span>
                     </div>
                 </div>
                 <aside class="notes">
@@ -390,25 +408,25 @@
                 </aside>
             </section>
 
-            <!-- 07. ZERO TRUST -->
-            <section>
+            <!-- 12. ZERO TRUST -->
+            <section id="zerotrust">
                 <div class="slide-header">
                     <span class="section-num">10 / ZERO TRUST</span>
                     <h2>Zero Trust (Модель нулевого доверия)</h2>
                     <p class="lead">«Никому не доверяй, всегда проверяй» — внутри корпоративной сети больше нет безопасной зоны по умолчанию.</p>
                 </div>
                 <div class="grid-3">
-                    <article class="glass-card accent-cyan fragment">
+                    <article class="glass-card accent-gold fragment">
                         <span class="mono-tag">ПРИНЦИП 01</span>
                         <h3>Verify Explicitly</h3>
                         <p>Проверка каждого запроса по контексту: личность (MFA), состояние устройства, геолокация и уровень риска.</p>
                     </article>
-                    <article class="glass-card accent-blue fragment">
+                    <article class="glass-card accent-amber fragment">
                         <span class="mono-tag">ПРИНЦИП 02</span>
                         <h3>Least Privilege</h3>
                         <p>Минимально необходимые права доступа только на время выполнения конкретной задачи (JIT / JEA).</p>
                     </article>
-                    <article class="glass-card accent-purple fragment">
+                    <article class="glass-card accent-coral fragment">
                         <span class="mono-tag">ПРИНЦИП 03</span>
                         <h3>Assume Breach</h3>
                         <p>Проектирование с расчётом, что взлом уже произошёл: микросегментация, сквозное шифрование и аналитика.</p>
@@ -419,11 +437,12 @@
                 </aside>
             </section>
 
-            <!-- 08. ИНЖЕНЕРНЫЕ ПРИНЦИПЫ -->
-            <section>
+            <!-- 13. ИНЖЕНЕРНЫЕ ПРИНЦИПЫ -->
+            <section id="principles">
                 <div class="slide-header">
                     <span class="section-num">11 / ПРИНЦИПЫ</span>
                     <h2>Принципы проектирования защищённых систем</h2>
+                    <p class="lead">Инженерные правила, которые закладывают устойчивость в архитектуру ещё до запуска в прод.</p>
                 </div>
                 <div class="grid-2">
                     <article class="glass-card">
@@ -448,24 +467,25 @@
                 </aside>
             </section>
 
-            <!-- 09. СТАНДАРТЫ И РЕГУЛЯТОРИКА -->
-            <section>
+            <!-- 14. СТАНДАРТЫ И РЕГУЛЯТОРИКА -->
+            <section id="standards">
                 <div class="slide-header">
                     <span class="section-num">12 / СТАНДАРТЫ</span>
                     <h2>Нормативная и методологическая база</h2>
+                    <p class="lead">Инженерные практики опираются на международные стандарты, фреймворки и требования закона.</p>
                 </div>
                 <div class="grid-3">
-                    <article class="glass-card accent-blue">
+                    <article class="glass-card accent-amber">
                         <span class="mono-tag">МЕЖДУНАРОДНЫЙ СТАНДАРТ</span>
                         <h3>ISO/IEC 27001</h3>
                         <p>Построение, аудит и непрерывное улучшение Системы менеджмента информационной безопасности (СМИБ).</p>
                     </article>
-                    <article class="glass-card accent-purple">
+                    <article class="glass-card accent-coral">
                         <span class="mono-tag">ФРЕЙМВОРК NIST</span>
                         <h3>NIST CSF 2.0</h3>
                         <p>6 ключевых функций: Govern, Identify, Protect, Detect, Respond, Recover.</p>
                     </article>
-                    <article class="glass-card accent-cyan">
+                    <article class="glass-card accent-gold">
                         <span class="mono-tag">ЗАКОНОДАТЕЛЬСТВО</span>
                         <h3>Право и комплаенс</h3>
                         <p>Защита персональных данных, критической инфраструктуры (КИИ) и отраслевые требования (PCI DSS). Примеры: GDPR; в КР — закон «Об информации персонального характера».</p>
@@ -476,11 +496,12 @@
                 </aside>
             </section>
 
-            <!-- 10. РЕАГИРОВАНИЕ НА ИНЦИДЕНТЫ -->
-            <section>
+            <!-- 15. РЕАГИРОВАНИЕ НА ИНЦИДЕНТЫ -->
+            <section id="ir">
                 <div class="slide-header">
                     <span class="section-num">13 / SOC / IR</span>
                     <h2>Жизненный цикл реагирования на инциденты</h2>
+                    <p class="lead">Даже при сильной защите инциденты возможны — важны скорость выявления, изоляции и восстановления.</p>
                 </div>
                 <div class="ir-timeline">
                     <div class="ir-step fragment">
@@ -514,42 +535,46 @@
                 </aside>
             </section>
 
-            <!-- 10b. КИБЕРГИГИЕНА -->
-            <section>
+            <!-- 16. КИБЕРГИГИЕНА -->
+            <section id="hygiene">
                 <div class="slide-header">
                     <span class="section-num">14 / ГИГИЕНА</span>
                     <h2>Что можно сделать уже сегодня</h2>
+                    <p class="lead">Четыре базовые привычки, которые закрывают большую часть повседневных угроз.</p>
                 </div>
                 <div class="grid-4">
-                    <article class="glass-card accent-blue fragment">
+                    <article class="glass-card accent-amber fragment">
                         <span class="mono-tag">01 · ДОСТУП</span>
                         <h3>Пароли и MFA</h3>
                         <p>Менеджер паролей, уникальный пароль на каждый сервис, двухфакторная аутентификация везде, где можно.</p>
                     </article>
-                    <article class="glass-card accent-purple fragment">
+                    <article class="glass-card accent-coral fragment">
                         <span class="mono-tag">02 · ПАТЧИ</span>
                         <h3>Обновления</h3>
                         <p>Автообновление ОС, браузера и приложений: патч закрывал уязвимость, через которую шёл WannaCry.</p>
                     </article>
-                    <article class="glass-card accent-cyan fragment">
+                    <article class="glass-card accent-gold fragment">
                         <span class="mono-tag">03 · ФИШИНГ</span>
                         <h3>Думай до клика</h3>
                         <p>Проверяй адрес отправителя и ссылку, не открывай неожиданные вложения, перепроверяй срочные просьбы.</p>
                     </article>
-                    <article class="glass-card accent-pink fragment">
+                    <article class="glass-card accent-rose fragment">
                         <span class="mono-tag">04 · БЭКАПЫ</span>
                         <h3>Правило 3-2-1</h3>
                         <p>3 копии, 2 типа носителей, 1 копия вне основного места. Восстановление нужно тестировать.</p>
                     </article>
                 </div>
-                <aside class="notes">Практическая часть для аудитории: четыре привычки, которые закрывают большую часть бытовых рисков.</aside>
+                <aside class="notes">
+                    Практическая часть для аудитории: четыре привычки, которые закрывают большую часть бытовых рисков.
+                </aside>
             </section>
 
-            <!-- 11. ИТОГИ -->
-            <section>
+            <!-- 17. ИТОГИ -->
+            <section id="summary">
                 <div class="slide-header">
                     <span class="section-num">15 / ВЫВОДЫ</span>
                     <h2>Безопасность — это непрерывный процесс</h2>
+                    <p class="lead">Главные тезисы, которые объединяют всю концепцию информационной безопасности.</p>
                 </div>
                 <div class="summary-stack">
                     <div class="summary-item fragment">
@@ -578,25 +603,29 @@
                     </div>
                 </div>
                 <aside class="notes">
-                    Краткое резюме перед ответами на вопросы аудитории и преподавателя.
+                    Краткое резюме перед проверкой знаний и вопросами аудитории.
                 </aside>
             </section>
 
-            <!-- 11a. КВИЗ -->
-            <section>
+            <!-- 18. КВИЗ -->
+            <section id="quiz">
                 <div class="slide-header">
                     <span class="section-num">16 / КВИЗ</span>
                     <h2>Проверим себя</h2>
+                    <p class="lead">Короткая проверка по ключевым понятиям презентации.</p>
                 </div>
-                <div class="glass-card quiz" id="quiz" data-prevent-swipe></div>
-                <aside class="notes">Мини-викторина из 4 вопросов. Можно предложить ответить залу, а затем нажать на вариант.</aside>
+                <div class="glass-card quiz" id="quiz-box" data-prevent-swipe></div>
+                <aside class="notes">
+                    Мини-викторина из 4 вопросов. Можно предложить ответить залу, а затем нажать на вариант.
+                </aside>
             </section>
 
-            <!-- 11b. ИСТОЧНИКИ -->
-            <section>
+            <!-- 19. ИСТОЧНИКИ -->
+            <section id="sources">
                 <div class="slide-header">
                     <span class="section-num">17 / ИСТОЧНИКИ</span>
                     <h2>Использованные материалы</h2>
+                    <p class="lead">Стандарты, руководства и фундаментальные публикации по теме.</p>
                 </div>
                 <article class="glass-card single-card">
                     <ul class="clean-list">
@@ -609,11 +638,13 @@
                         <li><strong>Saltzer J., Schroeder M.</strong> — The Protection of Information in Computer Systems (1975).</li>
                     </ul>
                 </article>
-                <aside class="notes">Список источников. Если спросят про цифры инцидентов — они округлены по открытым публикациям.</aside>
+                <aside class="notes">
+                    Список источников. Если спросят про цифры инцидентов — они округлены по открытым публикациям.
+                </aside>
             </section>
 
-            <!-- 12. ФИНАЛЬНЫЙ СЛАЙД -->
-            <section class="slide-hero">
+            <!-- 20. ФИНАЛЬНЫЙ СЛАЙД -->
+            <section id="finish" class="slide-hero">
                 <div class="hero-glow"></div>
                 <div class="eyebrow-pill">INFORMATION SECURITY</div>
                 <h1>
@@ -628,7 +659,7 @@
                     <span class="chip">ОБСУЖДЕНИЕ</span>
                 </div>
                 <aside class="notes">
-                    Завершение доклада. Переход к вопросам.
+                    Завершение доклада. Переход к вопросам и обсуждению.
                 </aside>
             </section>
 
